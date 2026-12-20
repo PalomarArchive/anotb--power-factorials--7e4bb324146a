@@ -18,6 +18,7 @@ module
 public import Hickerson.Statements
 public import Hickerson.Classification
 public import Power373.Main
+public import AllPowers.Scope
 
 @[expose] public section
 

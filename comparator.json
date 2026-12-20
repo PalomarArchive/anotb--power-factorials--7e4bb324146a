@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos373.mem_S_iff",
+    "Erdos373.hickerson",
+    "Erdos373.erdos_373",
+    "Erdos373.erdos_373.variants.maximal_solution",
+    "Erdos373.erdos_373.variants.suranyi",
+    "Power373.exclude",
+    "Power373.eventually_exclude",
+    "Power373.finite_indices",
+    "AllPowers.classification",
+    "AllPowers.generators",
+    "AllPowers.nine_square_primitive"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

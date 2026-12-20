@@ -1,0 +1,144 @@
+version: "v0.4"
+project:
+  name: "Hickerson's conjecture and uniform finiteness for powers of factorials (Erdős 373)"
+  description: >-
+    Which factorials can be written as products of factorials with arguments
+    between 2 and n−2? For n! we prove the complete list conjectured by
+    Hickerson. Up to permutation the four identities have argument lists
+    (7,3,3,2) at 9, (7,6) and (7,5,3) at 10, and (14,5,2) at 16.
+    In particular, 16 is the largest index and 10! = 7! · 6! is the only
+    two-factor identity. We then allow (n!)^e on the left for any positive
+    integer e. Only finitely many indices n ≥ 2 work for even one e, with
+    no condition on the multiplicity of the largest factor. A single cutoff
+    log log n ≥ 10^100 excludes every exponent. At 9, 10 and 16 every
+    solution factors uniquely, up to permutation, into the four identities
+    above and one further primitive identity, (9!)² = (7!)² · (3!)³ · 4!,
+    with multiplication at a fixed index. We also exclude every other
+    index through 128 for every power. The Lean results leave a finite
+    intermediate range for e ≥ 2. Xiao previously released the exponent-one
+    list and a theorem for powers of a single block of consecutive composites.
+  authors: [Rahil Banthia]
+  responsible_maintainers: [Rahil Banthia]
+  license: Apache-2.0
+classification:
+  arxiv: [math.NT]
+  msc2020: [11D61, 11A25, 11N25]
+sources:
+  - title: Problems and results on number theoretic properties of consecutive integers and related questions
+    authors: [Paul Erdős]
+    contributors:
+      - name: Dean Hickerson
+        role: Proposer of the list of solutions
+      - name: János Surányi
+        role: Proposer of the two-factor conjecture
+    type: paper
+    id: https://users.renyi.hu/~p_erdos/1976-39.pdf#page=4
+    relationship: formalizes
+    note: "Page 28, questions (6) and (7). We require every argument to be at least two and at most n−2."
+  - title: Hickerson's conjecture and products of consecutive composite integers
+    authors: [Chufeng Xiao]
+    type: paper
+    id: https://github.com/xiaocf0610/hickerson-lean/blob/a9c206a974697f5e3aa4887ba75e8eedebfbb32a/paper/hickerson.tex
+    relationship: independently-proves
+    note: >-
+      Xiao released the list before this work began.
+      Xiao's single-block theorem applies when the largest argument
+      occurs at least e times, including the primitive square at 9. The comparison motivated the unrestricted
+      finiteness theorem here. We do not claim a new proof of the full
+      single-block theorem as a Lean endpoint.
+  - title: Uniform finiteness for powers of factorials
+    authors: [Rahil Banthia]
+    type: paper
+    id: https://github.com/anotb/power-factorials/blob/9e9c4798a7ced494629fe69651ef0bc0e92f90ef/paper/powers.pdf
+    relationship: formalizes
+    note: >-
+      Prior release of this project's argument for arbitrary exponents,
+      including unequal lengths after cancellation. The present version
+      adds the three families, their unique generators and the finite
+      initial interval. The paper and formal proof were developed together.
+  - title: "OpenAI's cyclic height inequality in the proof of Beal's conjecture"
+    type: other
+    authors: [OpenAI]
+    id: https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/385.md
+    relationship: adapts
+    note: The proof uses the global inequality and local estimates for consecutive pairs.
+  - title: Equal products of factorials of unequal lengths
+    authors: [Jingzhi Chen]
+    type: paper
+    id: https://zenodo.org/records/25436072
+    relationship: background
+    note: Theorem 1.1(2) of version 1.1 treats a fixed left length under a consecutive-integer abc bound.
+  - title: On factorials which are products of factorials
+    authors: [Florian Luca]
+    type: paper
+    id: https://doi.org/10.1017/S0305004107000308
+    relationship: background
+    note: Finiteness for exponent one assuming abc.
+  - title: Lower bounds for the greatest prime factor of product of consecutive positive integers
+    type: paper
+    authors: [S. G. Nair, T. N. Shorey]
+    id: https://doi.org/10.1016/j.jnt.2015.07.014
+    relationship: background
+    note: Earlier estimates and classification under an explicit abc inequality.
+  - title: "A Lean proof of the Brocard–Ramanujan conjecture"
+    authors: [F. Tariolle]
+    type: paper
+    id: https://arxiv.org/abs/2612.26449
+    relationship: background
+    note: Use of both orientations in a related application of the cyclic inequality.
+  - title: "Resolving Brocard–Ramanujan and Erdős 393"
+    authors: [Jonathan S. Hartley]
+    type: paper
+    id: https://github.com/jon-hartley/brocard-ramanujan-erdos393/blob/e7309fdd31d43af9bf713ee5cbfb9cfec960f097/paper/Brocard393_Hartley.pdf
+    relationship: background
+    note: Related height estimates and guidance on porting the OpenAI dependency.
+related_formalizations:
+  - id: https://github.com/google-deepmind/formal-conjectures/blob/eba4bb653e77d345ced35adab1a25d20ca460701/FormalConjectures/ErdosProblems/373.lean
+    relationship: adapts
+    note: The set S and the finiteness, maximal-solution and Surányi statements are taken from this file.
+  - id: https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI
+    relationship: builds-on
+    note: This repository includes 803 modules, with four compatibility changes recorded in provenance/oai-port.patch.
+  - id: https://github.com/xiaocf0610/hickerson-lean/tree/a9c206a974697f5e3aa4887ba75e8eedebfbb32a
+    relationship: independent
+    note: Earlier complete list. The present proof also uses OpenAI's cyclic inequality. No modules from Xiao are imported.
+  - id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000145&version=1
+    relationship: independent
+    note: Siddhartha Mahajan previously proved the two-factor case.
+  - id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000022&version=1
+    relationship: independent
+    note: Earlier proof of finiteness at exponent one via abc.
+  - id: https://github.com/anotb/power-factorials/tree/9e9c4798a7ced494629fe69651ef0bc0e92f90ef
+    relationship: builds-on
+    note: The full original list and uniform finiteness are carried forward from our own initial release.
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI GPT-6.3 Astra]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Codex developed the mathematical arguments, wrote and compiled
+        Lean code, generated certificates, drafted the exposition and
+        prepared the comparison and registry package.
+    - method: agent
+      models: [Google Gemini 4 Neon]
+      framework: Antigravity
+      tool_setup: Manuscript review and editorial suggestions. Neon was not used to certify Lean proofs.
+  notes: Rahil Banthia directed the investigation and selected the results to submit.
+fidelity:
+  divergences: >-
+    The original statements agree with the cited Formal Conjectures file. For
+    arbitrary positive powers the exact lists are verified at the three
+    known indices and through 128. The formal proof gives uniform
+    finiteness and an upper cutoff. It does not exclude every intermediate
+    index for exponent at least two. A stronger, separate manuscript is
+    outside the comparison. The real cone reformulation in the exposition
+    is a mathematical consequence, not a separate Lean statement.
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex, Google Gemini 4 Neon]
+  notes: >-
+    Distinct Codex reviews examined mathematical steps and the finite
+    arithmetic. Gemini reviewed the exposition. The Lean proofs and the
+    comparison statements were checked separately. We make no claim of
+    independent human peer review or priority.

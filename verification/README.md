@@ -1,18 +1,22 @@
 # Local verification
 
-The pinned Lean project built with `lake build Solution`. The [audit](audit.txt)
-prints the declarations and the axioms on which the proofs depend. The three
-standard Lean axioms are propositional extensionality, choice and quotient
-soundness. The library sources contain no proof placeholders, custom axiom
-declarations or native decision proofs.
+Use Lean 4.35.0-rc2 and the pinned Mathlib revision. The commands
+`lake build Solution` and `lake env lean Audit.lean` build the proofs
+and print the [types and dependencies](audit.txt).
 
-We compared the selected theorems with a separate Mathlib-only statement file.
-The comparison target and proof were exported with Lean 4.35.0-rc2 on Windows.
-Lean Comparator ran against those exports under Linux. Its [log](comparator.txt)
-records the con-ron, NanoDa and Lean kernel checks. The comparison specification
-and large exports are separate from this archive. No proof imports the
-specification. The hashes below identify the local comparison files. This is a
-local check and carries no endorsement or registry status.
+The [comparison specification](../Challenge.lean) imports Mathlib alone.
+Each `by sorry` in that file marks a statement to compare. The proofs
+are in a separate dependency graph rooted at [Solution](../Solution.lean).
+No proof imports the specification or depends on a placeholder.
+The [axiom report](axioms.txt) gives the dependencies for all eleven
+theorems. The allowed axioms are propositional extensionality, classical
+choice and soundness of the quotient construction.
+
+Lean's bundled exporter produced the statement and proof exports on Windows.
+We ran Comparator on the exports under Linux with con-ron and NanoDa enabled
+in addition to Lean's kernel. The [log](comparator.txt) records those local
+checks. [comparator.json](../comparator.json) uses Palomar's configuration
+format. Palomar selects its own checkers.
 
 ## Compared declarations
 
@@ -24,14 +28,19 @@ local check and carries no endorsement or registry status.
 - `Power373.exclude`
 - `Power373.eventually_exclude`
 - `Power373.finite_indices`
+- `AllPowers.classification`
+- `AllPowers.generators`
+- `AllPowers.nine_square_primitive`
 
 ## SHA-256
 
-    055294996889b8fa9107013667cd67a7c925a11cfa961cf7addf25031cac8ac5  Challenge.ndjson
-    227923b6a37d9a8164e2e7c630f81f566e55399479153ee6ce3772c893540ee3  Solution.ndjson
-    27e63486a3610a2da489f992fac84423131d2af68ac709763f2170315a1e7876  Challenge.lean
-    8ce2519ba5efec52de0bc7d4e92297506f61e08033a7713725c6ea648dffd831  comparator.json
+    94c784c3f3c77ad50ed42401b876df45458d32b1959a643494226ffbe1464797  Challenge.ndjson
+    7e7a319af5bd9a409217333c246528efec5a89dea70ab4cc7681813f48485059  Solution.ndjson
+    b8a56f61c008d59c6af90a3bfa406a2cf9bf195fdd8410830314ce7e4dda646c  Challenge.lean
+    f0770e08f0cf0e237497da37b82efaacf43aa1510052a6fbc1c8fd33d4da8518  comparator.json
 
-The [arithmetic replay](arithmetic.txt) and [regeneration checks](table-regeneration.txt)
-are supplementary numerical checks. All certificates used in the proof are
-validated in Lean.
+The [arithmetic replay](arithmetic.txt) and [table regeneration](table-regeneration.txt)
+apply to the unchanged exponent-one certificates from the original release.
+Lean checks the additional certificates through 128 by kernel reduction in
+[First.lean](../AllPowers/First.lean). The local logs are evidence of these
+checks alone and confer no registry status or endorsement.

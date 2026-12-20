@@ -23,4 +23,11 @@ pair estimate in Hickerson/Spectral.lean. Chufeng Xiao's classification
 for a single block of composites motivated the comparison in this note.
 The exact four-solution list for exponent one had already been released
 by Xiao. Siddhartha Mahajan released a proof of the two-factor case.
-No modules from either proof are imported. See paper/powers.pdf.
+No modules from either proof are imported. See paper/factorials.pdf.
+
+AllPowers/ extends the classification for arbitrary positive exponents
+on the three surviving indices and through 128. Challenge.lean gives a
+separate statement for comparison, including the Formal Conjectures
+definition and its three statements under Apache-2.0 as above. Solution.lean
+also imports AllPowers.Scope. Comparator checks the proofs independently
+of the declarations in Challenge.lean.

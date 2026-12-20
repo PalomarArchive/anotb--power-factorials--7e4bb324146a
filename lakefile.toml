@@ -1,5 +1,5 @@
 name = "hickerson"
-version = "1.1.0"
+version = "1.2.0"
 defaultTargets = ["Solution"]
 
 [[require]]
@@ -21,3 +21,10 @@ name = "Solution"
 [[lean_lib]]
 name = "Power373"
 globs = ["Power373.+"]
+
+[[lean_lib]]
+name = "AllPowers"
+globs = ["AllPowers.+"]
+
+[[lean_lib]]
+name = "Challenge"

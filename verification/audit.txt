@@ -26,3 +26,58 @@ Power373.finite_indices : Power373.indices.Finite
 'Power373.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Power373.eventually_exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Power373.finite_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+def AllPowers.Families : ℕ → ℕ → List ℕ → Prop :=
+fun n e l =>
+  (n = 9 ∧
+      ∃ j,
+        2 * j ≤ e ∧
+          l.Perm
+            (List.replicate e 7 ++ List.replicate (e - 2 * j) 2 ++ List.replicate (2 * e - j) 3 ++
+              List.replicate j 4)) ∨
+    (n = 10 ∧
+        ∃ j ≤ e,
+          l.Perm (List.replicate e 7 ++ List.replicate (e - j) 3 ++ List.replicate (e - j) 5 ++ List.replicate j 6)) ∨
+      n = 16 ∧ l.Perm (List.replicate e 14 ++ List.replicate e 2 ++ List.replicate e 5)
+def AllPowers.Generated : ℕ → ℕ → List ℕ → ℕ × ℕ → Prop :=
+fun n e l c => (n = 16 → c.2 = 0) ∧ e = AllPowers.generatorWeight n c.1 c.2 ∧ l.Perm (AllPowers.generatedList n c.1 c.2)
+AllPowers.families {n e : ℕ} {l : List ℕ} (hn : n = 9 ∨ n = 10 ∨ n = 16) (_he : 0 < e)
+  (hl : ∀ u ∈ l, 2 ≤ u ∧ u + 2 ≤ n) : n.factorial ^ e = (List.map Nat.factorial l).prod ↔ AllPowers.Families n e l
+'AllPowers.families' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllPowers.ofFamilies {n e : ℕ} {l : List ℕ} (h : AllPowers.Families n e l) :
+  n.factorial ^ e = (List.map Nat.factorial l).prod
+'AllPowers.ofFamilies' depends on axioms: [propext, Quot.sound]
+AllPowers.excludeByCharges {n e : ℕ} {l : List ℕ} (s t : List ℕ) (he : 0 < e)
+  (big : AllPowers.charge t n.factorial < AllPowers.charge s n.factorial)
+  (small : ∀ u ∈ l, AllPowers.charge s u.factorial ≤ AllPowers.charge t u.factorial) :
+  n.factorial ^ e ≠ (List.map Nat.factorial l).prod
+'AllPowers.excludeByCharges' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllPowers.first {n e : ℕ} {l : List ℕ} (hn : 2 ≤ n) (hmax : n ≤ 128) (he : 0 < e) (hl : ∀ u ∈ l, 2 ≤ u ∧ u + 2 ≤ n) :
+  n.factorial ^ e = (List.map Nat.factorial l).prod ↔ AllPowers.Families n e l
+'AllPowers.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllPowers.generators {n e : ℕ} {l : List ℕ} (hn : n = 9 ∨ n = 10 ∨ n = 16) (he : 0 < e) :
+  (∀ u ∈ l, 2 ≤ u ∧ u + 2 ≤ n) ∧ n.factorial ^ e = (List.map Nat.factorial l).prod ↔ ∃! c, AllPowers.Generated n e l c
+'AllPowers.generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllPowers.generatedList_add (n a b a' b' : ℕ) :
+  (AllPowers.generatedList n (a + a') (b + b')).Perm (AllPowers.generatedList n a b ++ AllPowers.generatedList n a' b')
+'AllPowers.generatedList_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllPowers.generatedList_solution {n a b : ℕ} (hn : n = 9 ∨ n = 10 ∨ n = 16) (hb : n = 16 → b = 0) :
+  (∀ u ∈ AllPowers.generatedList n a b, 2 ≤ u ∧ u + 2 ≤ n) ∧
+    n.factorial ^ AllPowers.generatorWeight n a b = (List.map Nat.factorial (AllPowers.generatedList n a b)).prod
+'AllPowers.generatedList_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllPowers.generatedList_injective {n a b a' b' : ℕ} (hn : n = 9 ∨ n = 10 ∨ n = 16) (hb : n = 16 → b = 0)
+  (hb' : n = 16 → b' = 0) (hp : (AllPowers.generatedList n a b).Perm (AllPowers.generatedList n a' b')) :
+  a = a' ∧ b = b'
+'AllPowers.generatedList_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllPowers.nine_square_primitive {u v : List ℕ} (hu : ∀ i ∈ u, 2 ≤ i ∧ i + 2 ≤ 9) (hv : ∀ i ∈ v, 2 ≤ i ∧ i + 2 ≤ 9)
+  (eu : Nat.factorial 9 = (List.map Nat.factorial u).prod) (ev : Nat.factorial 9 = (List.map Nat.factorial v).prod) :
+  ¬(u ++ v).Perm (AllPowers.secondGenerator 9)
+'AllPowers.nine_square_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllPowers.classification {n e : ℕ} {l : List ℕ} (hn : 2 ≤ n) (he : 0 < e)
+  (h : n ≤ 128 ∨ e = 1 ∨ 10 ^ 100 ≤ Real.log (Real.log ↑n)) (hl : ∀ u ∈ l, 2 ≤ u ∧ u + 2 ≤ n) :
+  n.factorial ^ e = (List.map Nat.factorial l).prod ↔ AllPowers.Families n e l
+'AllPowers.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllPowers.residual {n e : ℕ} {l : List ℕ} (hn : 2 ≤ n) (he : 0 < e) (hl : ∀ u ∈ l, 2 ≤ u ∧ u + 2 ≤ n)
+  (eq : n.factorial ^ e = (List.map Nat.factorial l).prod) (hf : ¬AllPowers.Families n e l) :
+  128 < n ∧ 1 < e ∧ Real.log (Real.log ↑n) < 10 ^ 100
+'AllPowers.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllPowers.counterexamples_finite' depends on axioms: [propext, Classical.choice, Quot.sound]

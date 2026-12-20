@@ -6,3 +6,6 @@
 'Power373.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Power373.eventually_exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Power373.finite_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllPowers.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllPowers.generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllPowers.nine_square_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
