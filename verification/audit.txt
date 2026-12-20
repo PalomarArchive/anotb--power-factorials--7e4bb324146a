@@ -1,0 +1,28 @@
+@[reducible] def Erdos373.S : Set (ℕ × List ℕ) :=
+{(n, l) |
+  n.factorial = (List.map Nat.factorial l).prod ∧
+    List.Pairwise (fun x1 x2 => x1 ≥ x2) l ∧ l.headI < n - 1 ∧ ∀ a ∈ l, 1 < a}
+Erdos373.hickerson : Erdos373.S = {(9, [7, 3, 3, 2]), (10, [7, 6]), (10, [7, 5, 3]), (16, [14, 5, 2])}
+Erdos373.mem_S_iff (n : ℕ) (l : List ℕ) :
+  (n, l) ∈ Erdos373.S ↔
+    n = 9 ∧ l = [7, 3, 3, 2] ∨ n = 10 ∧ l = [7, 6] ∨ n = 10 ∧ l = [7, 5, 3] ∨ n = 16 ∧ l = [14, 5, 2]
+Erdos373.erdos_373 : Erdos373.S.Finite
+Erdos373.erdos_373.variants.maximal_solution : (16, [14, 5, 2]) ∈ Erdos373.S ∧ ∀ s ∈ Erdos373.S, s.1 ≤ 16
+Erdos373.erdos_373.variants.suranyi :
+  {(n, a, b) | n.factorial = a.factorial * b.factorial ∧ 1 < n ∧ 1 < a ∧ 1 < b ∧ b ≤ a ∧ a + 1 ≠ n} = {(10, 7, 6)}
+'Erdos373.hickerson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos373.mem_S_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos373.erdos_373' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos373.erdos_373.variants.maximal_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos373.erdos_373.variants.suranyi' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Power373.indices : Set ℕ :=
+{n | 2 ≤ n ∧ ∃ e, 0 < e ∧ ∃ l, (∀ u ∈ l, 2 ≤ u ∧ u + 2 ≤ n) ∧ n.factorial ^ e = (List.map Nat.factorial l).prod}
+Power373.exclude (n : ℕ) (hn : 4 ≤ n) (hh : 10 ^ 100 ≤ Real.log (Real.log ↑n)) (e : ℕ) (he : 0 < e) (l : List ℕ)
+  (hl : ∀ u ∈ l, 2 ≤ u ∧ u + 2 ≤ n) : n.factorial ^ e ≠ (List.map Nat.factorial l).prod
+Power373.eventually_exclude :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (e : ℕ), 0 < e → ∀ (l : List ℕ), (∀ u ∈ l, 2 ≤ u ∧ u + 2 ≤ n) → n.factorial ^ e ≠ (List.map Nat.factorial l).prod
+Power373.finite_indices : Power373.indices.Finite
+'Power373.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Power373.eventually_exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Power373.finite_indices' depends on axioms: [propext, Classical.choice, Quot.sound]

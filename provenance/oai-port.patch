@@ -1,0 +1,78 @@
+--- a/OAI/NumberTheory/Transcendence/Arith/Place/Defs.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Place/Defs.lean
+@@ -1,3 +1,4 @@
++-- Ported to Lean 4.35.0-rc2 and Mathlib 0653561. See NOTICE.
+ module
+ 
+ public import Mathlib.Topology.Algebra.Group.Units
+@@ -83,11 +84,11 @@
+ def deg : ℕ := v.e * v.f
+ 
+ lemma e_pos : 0 < v.e := by
+-  let : AddMonoid.FG (𝓞 K) := AddMonoid.fg_of_addGroup_fg
++  let : AddMonoid.FG (𝓞 K) := AddGroup.fg_iff_addMonoid_fg.mp inferInstance
+   exact Ideal.ramificationIdx_pos ..
+ 
+ lemma f_pos : 0 < v.f := by
+-  let : AddMonoid.FG (𝓞 K) := AddMonoid.fg_of_addGroup_fg
++  let : AddMonoid.FG (𝓞 K) := AddGroup.fg_iff_addMonoid_fg.mp inferInstance
+   exact Ideal.inertiaDeg_pos ..
+ 
+ lemma deg_pos : 0 < v.deg := Nat.mul_pos v.e_pos v.f_pos
+--- a/OAI/NumberTheory/Transcendence/Arith/Place/Value.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Place/Value.lean
+@@ -1,3 +1,4 @@
++-- Ported to Lean 4.35.0-rc2 and Mathlib 0653561. See NOTICE.
+ module
+ 
+ public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
+@@ -59,7 +60,7 @@
+ private lemma toNNReal_exp {b : ℝ≥0} (hb : b ≠ 0) (n : ℤ) :
+     (WithZeroMulInt.toNNReal hb (exp n) : ℝ) = (b : ℝ) ^ n := by
+   rw [WithZeroMulInt.toNNReal_neg_apply _ (by simp), NNReal.coe_zpow]
+-  simp [WithZero.exp]
++  simp only [WithZero.log_exp]
+ 
+ @[simp] lemma valToReal_zero : v.valToReal 0 = 0 := rfl
+ 
+--- a/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/FiniteGeneration.lean
++++ b/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/FiniteGeneration.lean
+@@ -1,3 +1,4 @@
++-- Ported to Lean 4.35.0-rc2 and Mathlib 0653561. See NOTICE.
+ module
+ 
+ public import Mathlib.GroupTheory.Finiteness
+@@ -28,7 +29,7 @@
+ /-- Gordan's lemma, here with a single inequality. -/
+ theorem fg_cut (w : M →* Multiplicative ℤ) {P : Submonoid M} (hP : P.FG) :
+     (cut w P).FG := by
+-  obtain ⟨s, rfl⟩ := hP
++  obtain ⟨s, rfl⟩ := Submonoid.isMulFG_iff.mp hP
+   -- Use multiplicity vectors on s plus a slot for leftover weight.
+   let G := Multiplicative (Option s → ℕ)
+   have : WellQuasiOrderedLE G := inferInstanceAs (WellQuasiOrderedLE (Option s → ℕ))
+--- a/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Weights.lean
++++ b/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Weights.lean
+@@ -1,3 +1,4 @@
++-- Ported to Lean 4.35.0-rc2 and Mathlib 0653561. See NOTICE.
+ module
+ 
+ public import OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Powers
+@@ -107,7 +108,7 @@
+       Submonoid.closure_le.mpr Set.inter_subset_right,
+       c, fun n x hx => g (ofAdd n, x) (words_iff.mp hx)⟩
+     have f := fs.inter_of_left (P.bank b)
+-    exact ⟨f.toFinset, by rw [f.coe_toFinset]; rfl⟩
++    exact Submonoid.isMulFG_iff.mpr ⟨f.toFinset, by rw [f.coe_toFinset]; rfl⟩
+   · rintro _ ⟨⟨n,x⟩, ⟨hx, hn⟩, rfl⟩
+     obtain ⟨c, h⟩ := (hb n x hx).liquid
+     obtain ⟨s, fs, g⟩ := cash (δ:=δ) (c:=c) hn h
+@@ -135,7 +136,7 @@
+       (∀ n x, (n,x) ∈ B → ∀ i, P.price i x ≤ n * b i) ∧
+       ∀ n x j, issues M n x j → 0 ≤ j → x ∈ Words B n := by
+   let w : GradedTensor K S →* _ := MonoidHom.snd _ _
+-  obtain ⟨s, hs⟩ := fg_cut w fg
++  obtain ⟨s, hs⟩ := Submonoid.isMulFG_iff.mp (fg_cut w fg)
+   let B : Alpha K S := (fun t => (toAdd t.1.1, t.1.2)) '' (s : Set (GradedTensor K S))
+   have good (t) (ht : t ∈ (s : Set (GradedTensor K S))) :
+       t ∈ P.bank b ∧ 0 ≤ toAdd t.2 := by

@@ -1,0 +1,386 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=.86in,bottom=.92in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{164763}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+pdftitle={Uniform finiteness for powers of factorials}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Powers of factorials \quad / \quad A uniform bound on the largest index}
+\fancyhead[R]{\small\color{ink}20 December 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\cl}[1]{\left\lceil #1\right\rceil}
+\newcommand{\head}[1]{\par\vspace{3pt}{\color{ink}\bfseries #1}\par\nobreak}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+\thispagestyle{plain}
+{\small\color{ink}\textbf{NUMBER THEORY}\quad / \quad ERD\H{O}S PROBLEM 373 \hfill 20 DECEMBER 2026}\par
+\vspace{6pt}
+{\LARGE\bfseries Uniform finiteness for powers of factorials\par}
+\vspace{3pt}
+{\large A single bound for every positive exponent\par}
+\vspace{5pt}
+
+Hickerson's list for the equation $n!=\prod u_i!$, with $2\le u_i\le n-2$,
+has four entries. There are three possible values of $n$, namely $9,10,16$.
+Raising an identity to a power preserves it. Can a large $n$ become possible
+only after raising $n!$ to a suitable power? We prove that one bound excludes
+all sufficiently large $n$ simultaneously.
+
+\begin{thm}\label{main}
+There are only finitely many integers $n\ge2$ for which
+\[
+ (n!)^e=\prod_{i=1}^t u_i!,\qquad e\ge1,\qquad 2\le u_i\le n-2
+ \tag{1}
+\]
+holds with integers $e,t,u_i$ and $t\ge0$. In particular, no such identity
+exists when $\log\log n\ge10^{100}$. All logarithms are natural.
+\end{thm}
+
+The exponent and number of factors may depend on $n$. The theorem bounds
+the indices $n$, even though the number of representations is infinite.
+The cutoff is too large to settle whether any exponent permits a fourth
+value of $n$.
+
+\head{The distinction from a single block}
+Erd\H{o}s recorded the original question in 1976 \cite{E}.
+The companion \emph{Factorials that are products of factorials} gives
+an independent Lean proof of the four identities for $e=1$.
+Xiao \cite[Theorem 1.1 and Corollary 1.3]{X} had already released a
+classification of powers of a single block of consecutive composites.
+It includes (1) when the largest index occurs at least $e$ times.
+Theorem~\ref{main} removes this multiplicity condition for finiteness.
+
+Chen \cite[Theorem 1.1(2)]{C} treats products with a fixed number of
+factorials on the left under a consecutive-integer $abc$ bound.
+Taking all those indices equal gives finiteness for each fixed $e$ in (1),
+since $t>e$ follows from the gap of two. A bound depending on $e$ does
+not imply that the union over $e$ is finite.
+
+Indeed, take a prime $P$ with $n/2<P\le n$ by Bertrand's postulate.
+Exactly $e$ factors in (1) have index at least $P$, since each contributes
+one copy of $P$ and the others contribute none. Match them individually
+to the $e$ copies of $n!$. Cancelling gives
+\[
+ \prod_{i=1}^e W_{d_i}=\prod_{u\in\mathcal U}u!,
+ \qquad W_d=\prod_{i=0}^{d-1}(n-i),\qquad 2\le d_i\le n/2 ,
+ \tag{2}
+\]
+where $\mathcal U$ is a multiset of indices in $[2,n-2]$. Even with $e=2$
+one has to treat possibilities such as $W_2W_3$, as well as $W_2^2$.
+Ruling out every individual length need not rule out mixtures.
+
+\head{Plan}
+We construct additive functions of a positive integer, so equality of
+products implies equality of the two sums of values. The functions are
+nonpositive on all blocks and nonnegative on all factorials. Strict signs
+then remove entire ranges of lengths and indices, regardless of how they
+are mixed. The final, bounded range admits a strict inequality on every block.
+
+\newpage
+\section{Large primes in prefixes}
+Write $H=\log n$ and assume $\log H\ge10^{100}$ throughout. In particular
+$H\ge10^{200}$, $H\ge10^{100}(\log H)^2$ and $2H^6\le n$ by the
+power series for the exponential. Write $v_p$ for the order at a prime $p$.
+
+The only deep input is the following consequence of the cyclic height
+inequality in OpenAI's proof of Beal's conjecture \cite{O}. Its derivation
+is given in the accompanying \emph{A valuation bound for consecutive integers} and in
+\code{Hickerson.Spectral}. For an integer $X$ with $\log(X-1)\ge27$
+and $Z=X(X-1)$,
+\[
+ \frac{41}{300}\log Z\le10+
+ \sum_{\substack{p\mid Z\\p\ge5}}\mathcal L(v_p(Z))\log p,\qquad
+ 0\le\mathcal L(k)\le1.304,\quad
+ \mathcal L(k)=0\quad (k\ge40).
+ \tag{3}
+\]
+Only these properties of the loss table are used below. Also write
+$\theta(x)=\sum_{p\le x}\log p$. The elementary bound $\theta(x)\le3x$
+suffices.
+
+\begin{lemma}\label{prefix}
+If $2\le j\le H^4$, some prime $r\mid W_j$ satisfies $r\ge jH/100$.
+\end{lemma}
+\begin{proof}
+Use (3) on $\fl{j/2}$ disjoint adjacent pairs. Each prime occurs in at
+most $1+\fl{(j-1)/p}$ pairs. If all primes of $W_j$ were at most $b=jH/100$,
+\[
+ \frac{41}{300}\,2\fl{j/2}(H-1)
+ \le 5j+1.304\big(\theta(b)+\log((j-1)!)\big).
+\]
+Here the repeats cost at most $\sum_{p\le j-1}\fl{(j-1)/p}\log p$.
+Now $2\fl{j/2}\ge 2j/3$ and $\log((j-1)!)\le4j\log H$ give
+a contradiction.
+\end{proof}
+
+\begin{lemma}\label{spread}
+Suppose that every prime factor of $W_2$ is at most $10^{10}H$.
+Then there are primes $p<q$ dividing $W_2$ with
+\[
+ p\ge H/10^4,\qquad q-p\ge H/10^{12},\qquad v_p(W_2)=v_q(W_2).
+ \tag{4}
+\]
+\end{lemma}
+\begin{proof}
+Group the contributing primes in (3) at $X=n$ by their orders $1$ to $39$.
+One class has log sum exceeding $H/1000$, since otherwise the right side
+is at most $10+39(1.304)H/1000$. Discard primes below $H/10^4$ for
+a cost of at most $3H/10^4$. A log sum greater than $H/2000$ remains.
+Write $p,q$ for the least and greatest remaining primes.
+
+If $q-p<H/10^{12}$ then $k=q-p+1\le2H/10^{12}<p$.
+Every remaining prime divides $\binom qk$ since it divides the numerator
+$q(q-1)\cdots p$ and exceeds $k$. Evaluate the binomial expansion at
+$x=10^{-16}$ to get
+\[
+ \log\binom qk\le q\log(1+x)-k\log x
+ \le q/10^{16}+144k < H/2000.
+\]
+This contradicts the log sum, proving (4).
+\end{proof}
+
+\newpage
+\section{An additive function for the large primes}
+For a positive integer $m$ and $H\le M\le H^2$ with $M$ integral, put
+\[
+ C=\sum_{\ell<M}\frac{\log\ell}{\ell-1},\quad K=H-C-\frac35,\qquad
+ V(m)=\frac{\log m-\sum_{\ell<M}v_\ell(m)\log\ell}{K},
+ \tag{5}
+\]
+where $\ell$ ranges over primes. Bounding by the sum over integers
+gives $C\le(1+\log M)\log M$ and hence $H/2<K<H$.
+The numerator is the log of the part of $m$ supported on primes
+at least $M$. Thus $V$ is nonnegative, $V(xy)=V(x)+V(y)$,
+and $V(u!)=0$ for $u<M$.
+
+For every prime $\ell$ the usual estimates from Legendre's formula give
+\begin{align}
+ \frac u{\ell-1}-1-\frac{\log u}{\log\ell}
+ &\le v_\ell(u!)\le\frac u{\ell-1},\qquad u\ge1, \notag\\
+ v_\ell(d!)&\le v_\ell(W_d)\le\frac d{\ell-1}+\frac H{\log\ell} .
+ \tag{6}
+\end{align}
+The first lower bound also follows by subtracting the base-$\ell$ digit
+sum before dividing by $\ell-1$. For the second line, $d!\mid W_d$,
+and each power $\ell^b\le n$ has at most $d/\ell^b+1$ multiples in the block.
+
+\begin{lemma}\label{tail}
+For $2\le u\le n-2$ and $2\le d\le n/2$,
+\begin{align}
+ V(u!) &\le
+ \begin{cases}
+ u/100 & (u\le H^4),\\
+ (1-1/(100H))u & (u\ge H^4),
+ \end{cases}\notag\\
+ V(W_d)&\ge d+\frac{d}{10H}-4M.
+ \tag{7}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $u\le H^4$, use $\log(u!)\le4u\log H$.
+For $u\ge H^4$, the arithmetic-geometric mean inequality gives
+$\log(u!)\le u\log((u+1)/2)\le u(H-\log2)$.
+In (6) the total loss in the small-prime sum is at most $2MH\le u/100$.
+Thus
+\[
+ K V(u!)\le u(H-\log2-C+1/100)\le u(K-1/100).
+\]
+For the block, summing $\log(1-i/n)\ge-2i/n$ at $0\le i<d$
+gives $\log W_d\ge d(H-1/2)$. Its small-prime part costs at most
+$dC+MH$ by (6). Consequently
+\[
+ K V(W_d)\ge d(K+1/10)-MH,
+\]
+which implies the stated inequality.
+\end{proof}
+
+The choice $3/5$ in (5) lies strictly between $1/2$ and $\log2$.
+This leaves a small but uniform difference between factorials and
+long descending products. To handle shorter blocks we use two individual
+primes as well.
+
+\newpage
+\section{Separating factorials from blocks}
+Let $F$ be additive on products of positive integers. Fix integers $j,M$
+and a real $B$ with
+\[
+ 2\le j,\quad H\le M\le H^2,\quad
+ 10^6\max(j,M)\le B\le H^3.
+\]
+Suppose that for $2\le u\le n-2$ and $2\le d\le n/2$,
+\begin{align}
+ F(u!)&\ge0,\qquad
+ F(u!)\ge\begin{cases}
+ .9u &(M\le u\le H^4),\\
+ (1-1/(10^4H))u &(u\ge H^4),
+ \end{cases}\notag\\
+ F(W_d)&\le d+10^{-6}B,\qquad F(W_d)\le0\quad(d<j).
+ \tag{8}
+\end{align}
+
+\begin{lemma}\label{separate}
+If a prime $r\mid W_j$ satisfies $r\ge10B$, then every representation
+(2) has $d_i<j$ for all $i$ and $u<M$ for all $u\in\mathcal U$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{prefix}, take a prime $s\mid W_{\fl B}$ with
+$s\ge BH/2000$. Distinctness from $r$ is unnecessary. Put
+\[
+ \mathcal D=F-\tfrac12 r v_r-10^{-6}s v_s-.499999 V.
+ \tag{9}
+\]
+For $z=r,s$ we have $z-1\ge10^5H$ and
+$zv_z(u!)\le u(1+1/(10^5H))$ by (6).
+All three subtractions vanish when $u<M$.
+For $M\le u\le H^4$ their sum is below $.51u$ by (7).
+For $u\ge H^4$ it is at most
+\[
+ u\left[.500001\left(1+\frac{1}{10^5H}\right)
+       +.499999\left(1-\frac{1}{100H}\right)\right]
+ <u\left(1-\frac{1}{10^4H}\right).
+\]
+Thus $\mathcal D(u!)\ge0$ with strict inequality for $u\ge M$.
+
+For $d<j$, (8) gives $\mathcal D(W_d)\le0$.
+For $j\le d\le\fl B$, the term $r v_r(W_d)/2\ge5B$ alone
+gives strict negativity. To treat $d>\fl B$, use
+\[
+ z\mid W_h,\ d\ge h\quad\Longrightarrow\quad
+ z v_z(W_d)\ge\max(z,d-h)
+\]
+for a prime $z$. There is one hit in the first $h$ terms and at least
+$\fl{(d-h)/z}$ more. Write $S=s v_s(W_d)$. Then
+\[
+ S-d+499999\,d/(10H)\ge 10B .
+\]
+Indeed if $d\le s/2$ then $S-d\ge s/2$, while otherwise
+$S-d\ge-B$ and $d/(10H)\ge B/40000$. By (7)--(9) we obtain
+\[
+ \mathcal D(W_d)\le10^{-6}B+j/2+4(.499999)M-10^{-6}(10B)<0 .
+\]
+Additivity in (2) now forces every summand on each side to be zero.
+\end{proof}
+
+\newpage
+\section{Two choices of the test}
+Suppose (2) holds. We use Lemma~\ref{separate} twice.
+First take
+\[
+ F=v_2,\qquad j=2,\qquad M=\cl H,\qquad B=10^9H.
+\]
+Here (6) proves (8). In the first factorial range the error is at most
+$1+4\log H/\log 2$, in the second it is at most $1+H/\log2$,
+and on a block the upper error is at most $H/\log2$.
+If any prime factor of $W_2$ is at least $10^{10}H$, the lemma would
+give $d_i<2$. This is impossible since $e\ge1$.
+
+We can therefore choose $p,q$ as in (4). Take
+\[
+ A=\left(\frac1{p-1}-\frac1{q-1}\right)^{-1},\quad
+ F=A(v_p-v_q),\quad j=p,\quad
+ M=\cl{10^{40}H},\quad B=H^2/10^{10}.
+\]
+Then $0<A\le10^{32}H$ and $\log q\ge\log p\ge(\log H)/2$.
+Termwise comparison in Legendre's formula shows that $F(u!)\ge0$.
+By (6),
+\[
+ F(u!)\ge u-A(1+\log u/\log p).
+\]
+For $M\le u\le H^4$ the subtracted term is at most $9A$.
+For $u\ge H^4$ it is at most $A(1+2H)\le u/(10^4H)$.
+
+If $2\le d<p$, each prime $p,q$ occurs only in the first two positions
+of the block. Their orders there agree, giving $F(W_d)=0$.
+For general $d$, the upper bound at $p$ and the lower bound at $q$ in (6)
+give
+\[
+ F(W_d)\le d+A\left(\frac H{\log p}+1+\frac{\log d}{\log q}\right)
+ \le d+10^{32}H(1+4H/\log H)\le d+10^{-6}B.
+\]
+This proves (8). Lemma~\ref{prefix} at $j=p$ gives a prime factor
+$r\ge pH/100\ge H^2/10^6>10B$.
+Lemma~\ref{separate} now gives $u<\cl{10^{40}H}$ for every residual index.
+
+\head{Finishing the proof}
+Every length is less than $10^{45}$. Otherwise the product in (2)
+contains $W_{10^{45}}$ and hence has a prime factor at least $10^{43}H$
+by Lemma~\ref{prefix}. None of the factorials on the right could supply it.
+
+Take a prime $z\mid W_2$ with $z\ge H/50$, again by Lemma~\ref{prefix}.
+For $u\ge z$, the inequality $\log(u!)\ge u(\log u-1)$ and (6) give
+\[
+ \log(u!)\ge 10^{45}H\, v_z(u!),
+\]
+since $(z-1)(\log z-1)\ge10^{45}H$. The inequality holds also for $u<z$.
+Every block on the left, however, has $\log W_{d_i}\le d_iH<10^{45}H$
+and $v_z(W_{d_i})\ge1$. Summing gives a strict contradiction to (2).
+This proves Theorem~\ref{main}.\hfill$\square$
+
+\newpage
+\section{Scope and verification}
+\head{A geometric formulation}
+Let $\mathbf v(a)$ be the vector of the orders of $a$ at primes at most $n$.
+For a fixed $n$, (1) is equivalent to
+\[
+ \mathbf v(n!)\in
+ \left\{\sum_{u=2}^{n-2} c_u\mathbf v(u!) : c_u\in\mathbb R_{\ge0}\right\}.
+ \tag{10}
+\]
+Indeed, dividing the multiplicities by $e$ proves one direction.
+Conversely, choose a representation with the fewest positive coefficients.
+The corresponding columns are linearly independent. Otherwise, subtract
+a suitable multiple of a linear dependence, with sign chosen to decrease
+at least one coefficient, until one vanishes. The independent columns
+have a nonsingular square minor with integer entries. Solving the resulting
+linear system gives rational coefficients, and clearing their denominators
+gives (1). Theorem~\ref{main} therefore rules out (10) for all sufficiently
+large $n$. The formal statements use integer exponents directly.
+
+\head{What the Lean project checks}
+Run \code{lake build Solution} and \code{lake env lean Audit.lean}
+in the project root. The following declarations are in the namespace
+\code{Power373}. The proof uses the established \code{Hickerson.pair}
+as its input to (3). No enumeration of powers is used.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Argument & Lean declaration or module\\
+\midrule
+Indices in (1) & \code{indices} in \code{Main.lean}\\
+Matching large factorials in (2) & \code{pack}, \code{limits}, \code{impossible}\\
+Prefix prime and separated pair & \code{prefix}, \code{spread}\\
+Legendre estimates and (7) & \code{Valuation}, \code{tail\_exists}\\
+Separation in (9) & \code{separate}\\
+Tests and final inequality & \code{binary\_test}, \code{diff\_test}, \code{short\_impossible}\\
+Uniform exclusion and finiteness & \code{exclude}, \code{eventually\_exclude}, \code{finite\_indices}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Provenance}
+Codex prepared this argument, its formalization and the accompanying
+notes for Rahil Banthia. The companion proof and spectral supplement
+record the analytic dependencies and earlier work on the exponent-one
+problem. The comparison with Xiao concerns the different quantifiers
+in the two results. We make no priority claim.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{4pt}
+\bibitem{E} P. Erd\H{o}s,
+\href{https://users.renyi.hu/~p_erdos/1976-39.pdf}{Problems and results on number theoretic properties of consecutive integers and related questions},
+Proc. Fifth Manitoba Conference, 25--44, p.~28, 1976.
+\bibitem{O} OpenAI, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/385.md}{Beal's conjecture, Lean development and scope},
+including the \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Cyclic/Global.lean}{cyclic height inequality}. Revision \code{d8a83e95f278}, December 2026.
+\bibitem{X} C. Xiao, \href{https://github.com/xiaocf0610/hickerson-lean/blob/a9c206a974697f5e3aa4887ba75e8eedebfbb32a/paper/hickerson.tex}{Hickerson's conjecture and products of consecutive composite integers}, revision \code{a9c206a97469}, 20 December 2026.
+\bibitem{C} J. Chen, \href{https://zenodo.org/records/25436072}{Equal products of factorials of unequal lengths}, version 1.1, 20 December 2026.
+\end{thebibliography}
+\end{document}
+

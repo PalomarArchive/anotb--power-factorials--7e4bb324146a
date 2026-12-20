@@ -1,0 +1,225 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=.88in,bottom=.91in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{164763}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+pdftitle={Congruence certificates for products of factorials}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Hickerson and Sur\'anyi \quad / \quad Congruence certificates}
+\fancyhead[R]{\small\color{ink}20 December 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\subhead}[1]{\par\vspace{3pt}{\color{ink}\bfseries #1}\par\nobreak}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\cl}[1]{\left\lceil #1\right\rceil}
+\newcommand{\lgx}{\log_2}
+\begin{document}
+\thispagestyle{plain}
+{\small\color{ink}\textbf{NUMBER THEORY}\quad / \quad ARITHMETIC SUPPLEMENT \hfill 20 DECEMBER 2026}\par
+\vspace{4pt}
+{\LARGE\bfseries Congruence certificates for products of factorials\par}
+\vspace{4pt}
+
+The proof of Hickerson's conjecture leaves intervals where an integer $n$
+must satisfy many conditions of the form
+\[
+ q_i\mid n-r_i,\qquad 0\le r_i<D,\qquad r_i<n<N.
+\]
+The offsets $r_i$ are unknown. A direct search may have $D^t$ choices with
+$t$ prime powers. This supplement explains how to verify a whole interval
+using one integer relation, with an example small enough to check by hand.
+
+\section{One relation in place of a list of residues}
+Choose $q_0$ as the reference modulus, leaving $q_1,\ldots,q_t$.
+Find positive integers $M,Y,A_1,\ldots,A_t$ satisfying
+\[
+ M\mid Yq_0,\qquad M\mid A_i q_i\quad(1\le i\le t).
+\]
+Write $S=\sum_{i=1}^t A_i$, $k=Y-S$, $G=kN$. Check
+\begin{equation}\label{gap}
+ k>0,\qquad (D-1)S+G<M,\qquad
+ A_i>G+\begin{cases}
+ 0&D=2,\\
+ (D-1)\sum_{j>i}A_j&D>2 .
+ \end{cases}
+\end{equation}
+These comparisons certify that no solution exists. Indeed
+\[
+ Yr_0\equiv Yn=Sn+kn\equiv \sum_{i=1}^t A_i r_i+kn\pmod M.
+\]
+Both ends lie in $[0,M)$ by \eqref{gap}. Subtracting $Sr_0$ gives
+$\sum_i A_i(r_i-r_0)=-k(n-r_0)$, whose absolute value would be strictly
+between zero and $G$. For $D=2$, every nonzero difference on the left
+has the same sign. For $D>2$ the first nonzero difference dominates all
+later contributions. In either case a nonzero sum has absolute value
+larger than $G$. The proof needs no assumption that the moduli are coprime.
+
+\subhead{An example with three moduli}
+Can an integer $1<n<3023$ be congruent to 0 or 1 modulo each of $64,81,25$?
+Take $D=2$, $N=3023$ and
+\[
+ M=129600,\quad Y=89100,\quad A_1=52800,\quad A_2=36288.
+\]
+The three products $64Y,81A_1,25A_2$ are $44M,33M,7M$.
+We have $S=89088$, $k=12$ and $G=36276$. Thus
+$S+G=125364<M$ and $\min(A_1,A_2)>G$.
+This rules out every integer in the proposed interval.
+
+\newpage
+\section{Where the moduli come from}
+Cancel $a_1!$ in $n!=a_1!\cdots a_t!$ with
+$n-2\ge a_1\ge a_2\ge\cdots\ge a_t\ge2$. Write $d=n-a_1$,
+$m=a_2$ and $P=n(n-1)\cdots(n-d+1)$. For $d\le D$ and a prime $p$,
+choose $r<d$ maximizing $v_p(n-r)$. If $i\ne r$, then
+$v_p(n-i)\le v_p(i-r)$. Since $r!(d-1-r)!$ divides $(D-1)!$, we get
+\begin{equation}\label{res}
+ v_p(P)\ge e+v_p((D-1)!)\quad\Longrightarrow\quad
+ p^e\mid n-r\quad\text{for some }r<d.
+\end{equation}
+We use two different sources of lower bounds for $v_p(P)$.
+
+\subhead{A worked box for $m<128$}
+The first band for $d=D=2$ is $2^{20}\le n<2^{22}$. Since
+$22!>2^{44}>P\ge m!$, necessarily $m\le21$. Let $u=v_2(P)$,
+$v=v_3(P)$. Consider the box $0\le u\le19$, $0\le v\le4$.
+Here $P^8\ge(2^{20}-1)^{16}\ge2^{319}$. The rows below give
+$(i!)^8\le2^{fv_2(i!)+gv_3(i!)+kv_p(i!)}$ for every $i\le21$.
+Each is a direct check on small integers.
+\[
+\begin{array}{@{}rrrrrr@{}}
+\toprule
+p& f & g & k& \cl{(319-19f-4g)/k}& q=p^e\\
+\midrule
+2&0&0&30&11&2048\\
+3&8&0&45&4&81\\
+5&8&13&75&2&25\\
+13&8&35&65&1&13\\
+11&8&34&74&1&11\\
+\bottomrule
+\end{array}
+\]
+Multiplying each row over the factorial factors of $P$ gives
+$319\le fu+gv+kv_p(P)$. Thus the penultimate column gives valid
+lower bounds $e$ for $v_p(P)$. In \eqref{res}, $v_p((D-1)!)=0$.
+
+This box has only $2^5$ choices, so the formal check enumerates them.
+Take $M=593049600$ and the coefficients
+\[
+ (340250625,\ 534476800,\ 332107776,\ 410572800,\ 161740800).
+\]
+Each coefficient times its corresponding modulus is divisible by $M$.
+Their sum is congruent to 1 modulo $M$. Thus $n$ must be a subset sum
+of these coefficients modulo $M$. The least three representatives are
+$0,1,20736001$, already enough to exclude the band.
+
+Across all bands with $m<128$, $2^{20}\le n<2^{1350}$, and
+$2\le d\le9$, the formal argument checks 1321 boxes and
+58,512 offset tuples. It proves the boxes cover every possible pair
+$(v_2(P),v_3(P))$ by verifying their successive endpoints.
+
+\newpage
+\section{A worked large interval}
+Take $128\le m\le130$ and $d=D=2$. In the notation of the main paper,
+$T(130)=40685$ and the sum of the decreases in the cost is $13445111$.
+This gives
+\[
+ C(128,130,2)=3840000+1304\cdot40685-13445111=43448129,
+ \qquad n<2^{622}.
+\]
+The mandatory factor $128!$ gives orders $127,61,31,20$ at $2,3,5,7$
+and corresponding orders $v_p(128!)$ elsewhere. They suffice for
+the first relation, which handles $n<2^{519}$.
+
+\subhead{Increasing the orders when $n$ is large}
+If $2^{519}\le n<2^{622}$, put $Z=P/m!$ and $U=v_2(Z),V=v_3(Z)$.
+Because $Z$ is a product of factorials with arguments at most 130,
+integer comparisons on each factor give
+\[
+ 2^{1038}\le n^2\le 2\cdot130!\,Z,\qquad
+ Z\le\min(2^{7U},2^{U+12V}).
+\]
+Consequently $U\ge44$ and either $U\ge77$ or $V\ge20$.
+For example, $U\le43$ would imply
+$2^{1038}\le2\cdot130!\cdot2^{301}$, which fails.
+Likewise $U\le76$ and $V\le19$ give
+$2^{1038}\le2\cdot130!\cdot2^{304}$, also false.
+
+The table shows the three relations for this interval. Extra orders
+$(u_2,u_3)$ multiply the moduli from $128!$ at 2 and 3 by
+$2^{u_2}$ and $3^{u_3}$. For compactness write $\ell(y)=\fl{\lgx y}$.
+The last four columns summarize the full integer checks in \eqref{gap}.
+\[
+\begin{array}{@{}rrrrrrr@{}}
+\toprule
+\lgx N&(u_2,u_3)&\text{Moduli}&\ell(G)&\ell(\min A_i)&\ell(S+G)&\ell(M)\\
+\midrule
+519&(0,0)&18&624&626&630&631\\
+622&(77,0)&30&785&786&793&793\\
+622&(44,20)&31&784&785&791&791\\
+\bottomrule
+\end{array}
+\]
+The last two rows require an exact comparison even though the bit
+lengths agree. In these rows $100(S+G)<90M$ and $100(S+G)<98M$,
+respectively. The full coefficients are in the first entry of
+\code{rows2} in \code{LargeTable.lean}.
+
+\subhead{Coverage}
+Among the 107 intervals for $128\le m<4096$, 90 use a single relation.
+The other 17 use a split of this kind. The 141 relations together use
+2335 prime powers. The largest relation uses 34 moduli, with binary
+offsets, so direct enumeration of that relation alone would have
+$2^{34}$ choices.
+
+\newpage
+\section{How to check the data}
+Each row in \code{LargeTable.lean} starts with the inclusive upper endpoint
+$b$ for $m$ and the strict upper bit bound $B$ for $n$. The lower
+endpoint $a$ is 128 in the first row and one more than the previous
+endpoint thereafter. There are separate lists for $d=2$, $3\le d\le4$
+and $5\le d\le12$. In each list $D$ is the largest permitted $d$.
+
+The tag \code{.plain} precedes a single relation.
+The tag \code{.split} precedes $h,x,y,z$ and three relations, in order
+for $N=2^h$ with no extra powers and for $N=2^B$ with extras
+$(y,0)$ and $(x,z)$. The check verifies that $D=2$, $b\le300$ and
+\[
+ b!2^{7x}<2^{2h+6},\qquad b!2^{y+12z}<2^{2h+11}.
+\]
+The same reasoning as on the preceding page proves this split exhaustive.
+
+\subhead{Verifying a relation}
+The stored data are $(M,c_0,[(p_i,c_i)]_{i=1}^t)$ in hexadecimal for
+the large integers. Put $p_0=2$. For $0\le i\le t$ compute
+\[
+ e_i=v_{p_i}(a!)-v_{p_i}((D-1)!)+u_{p_i},\qquad q_i=p_i^{e_i},
+ \qquad W_i=c_i\fl{M/q_i}.
+\]
+Here $u_p=0$ except for the indicated extra orders.
+Check primality, $e_i\ge0$, and $M\mid W_iq_i$ for all $i$.
+Then $Y=W_0$, $A_i=W_i$ for $i\ge1$. Put $G=(Y-S)N$.
+In addition to $Y>S$ and $(D-1)S+G<M$, verify the separation
+in \eqref{gap} by scanning from the final coefficient toward the first.
+The running sum of coefficients already visited is precisely
+$\sum_{j>i}A_j$. Thus a single arithmetic pass suffices.
+
+\subhead{Reproduction}
+Run \code{python replay.py PATH}, with \code{PATH} the directory
+containing the \code{Hickerson} folder. This standard-library script
+reads the integer tuples and checks the finite calculations independently
+of the Lean evaluator. It does not verify the cyclic height inequality
+or the proof of its application.
+
+The search for the large coefficients is optional. The supplied
+\code{scripts/gen\_large.py} uses the integer-relation routines in
+\code{python-flint 0.9.0}. It searches for positive multiples of $M/q_i$
+whose sum lies just below a multiple of $M/q_0$. Its choices are verified
+by exact integer arithmetic in \code{LargeVerify.lean}.
+With the tables already present, Lean needs neither Python nor FLINT.
+\end{document}

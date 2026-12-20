@@ -1,0 +1,12 @@
+Numerical constants and factorial comparisons passed.
+Exact solutions through 16: [(9, (7, 3, 3, 2)), (10, (7, 5, 3)), (10, (7, 6)), (16, (14, 5, 2))]
+No candidates for 17 <= n < 2^20, including 13,098 dyadic trials above 4095.
+58 prime-sum intervals excluded, minimum integer gap 389,611.
+d=2..2: 40 bands, 139 strips, 1077 boxes, 52,820 residue tuples.
+d=3..3: 32 bands, 68 strips, 160 boxes, 3,378 residue tuples.
+d=4..4: 23 bands, 58 strips, 58 boxes, 928 residue tuples.
+d=5..6: 15 bands, 16 strips, 16 boxes, 576 residue tuples.
+d=7..9: 10 bands, 10 strips, 10 boxes, 810 residue tuples.
+d=2..2: 66 intervals, 100 relations, 2140 prime powers, max width 34, max B 20247.
+d=3..4: 25 intervals, 25 relations, 138 prime powers, max width 6, max B 10432.
+d=5..12: 16 intervals, 16 relations, 57 prime powers, max width 4, max B 7226.

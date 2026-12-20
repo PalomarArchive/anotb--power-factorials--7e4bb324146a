@@ -1,0 +1,304 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=.91in,bottom=.94in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{164763}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+pdftitle={A valuation bound for consecutive integers}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Hickerson and Sur\'anyi \quad / \quad Spectral estimate}
+\fancyhead[R]{\small\color{ink}20 December 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\vp}{v_p}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\Qb}{\overline{\mathbb Q}}
+\newcommand{\ip}[1]{\mathbf 1_{#1}}
+\newcommand{\src}[2]{\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/#1.lean}{#2}}
+\newcommand{\subhead}[1]{\par\vspace{3pt}{\color{ink}\bfseries #1}\par\nobreak}
+\begin{document}
+\thispagestyle{plain}
+{\small\color{ink}\textbf{NUMBER THEORY}\quad / \quad SPECTRAL SUPPLEMENT \hfill 20 DECEMBER 2026}\par
+\vspace{3pt}
+{\LARGE\bfseries A valuation bound for consecutive integers\par}
+\vspace{4pt}
+
+How much of $X(X-1)$ can be accounted for by high prime powers? For the
+factorial problem we need a bound in which the cost of a prime decreases
+as its multiplicity grows. The following estimate assigns zero cost
+from multiplicity $40$ onward. All logarithms are natural.
+
+\textbf{Pair estimate.} Let $X\ge 2$ be an integer with $\log(X-1)\ge27$
+and put $W=X(X-1)$. Then
+\begin{equation}
+ \frac{41}{300}\log W
+ \ \le\ 10+\sum_{\substack{p\mid W\\p\ge5}}\cL(\vp(W))\log p .
+ \label{pair}
+\end{equation}
+Set $\cL(0)=0$. For $k\ge1$ use the last column whose threshold $j$ satisfies $j\le k$.
+\[
+\begin{array}{@{}lrrrrrrrrrrr@{}}
+\toprule
+j & 1&2&3&4&5&6&8&10&20&30&40\\
+1000\,\cL(k)&1304&1007&717&494&294&105&77&60&24&10&0\\
+\bottomrule
+\end{array}
+\]
+To see why monotonicity matters, suppose $m!$ divides a product of $d$
+consecutive positive integers. A prime $p\ge d$ can occur in at most
+one term. If $p\le m$ its order there is at least $\lfloor m/p\rfloor$,
+so the loss can be bounded in terms of $m$ and $p$ alone. For $p\le m/40$
+that loss vanishes, provided $p\ge\max(5,d)$.
+
+The proof uses the hexagonal case of OpenAI's
+\src{Cyclic/Global}{cyclic height inequality} with its
+\src{Cyclic/Local}{local estimates}. We take the spectral parameter $q=7/2$
+and apply the inequality twice, to $T=X$ and $T=1-X$.
+For each prime the two applications interchange the orders of $T$ and $T-1$.
+
+\vspace{2pt}
+{\Large\bfseries 1 \quad The global inequality for one integer\par}
+Fix $T\in\mathbb Z\setminus\{0,1\}$ with $\log |T|\ge27$. Choose $r\in\Qb$
+with $r^2=T$ and a primitive cube root $w$ of unity. Use the rows
+$(r,1)$ and $(-r,1)$. The set of ratios and their inverses is
+\[
+ R=\{r,-r,r^{-1},(-r)^{-1}\}.
+\]
+No element is $0$ or $\pm1$. Every embedding into $\Qb$ permutes the
+square roots, and $R$ is closed under inversion. This implies the required
+stability whether or not the embedding fixes $w$.
+
+At an infinite place the quantity to bound is
+$\log(|T|^{1/3}+1)$. It is at most $A_T=\frac13\log|T|+0.001$,
+since $\log(1+|T|^{-1/3})\le e^{-9}<0.001$.
+At a finite place the minimum term for either row $(z,1)$ is
+$\frac23\min(\vp(z),0)=0$, as $\vp(z)=\vp(T)/2$. Thus the cap is zero and $A_T\ge9$.
+
+Suppose $g_p(T)$ has finite support in $p$ and, for every embedding
+into $\overline{\mathbb Q}_p$, the mean of two permitted local gains
+is at least $g_p(T)$. The height inequality with $|R|\le4$ then gives
+\begin{equation}
+ \sum_p g_p(T)\log p\le \tfrac13\log|T|+C,\qquad
+ C=0.001+\tfrac12\log3+\max(0,\log6+B),
+ \label{single}
+\end{equation}
+where $B=2\log q+2(\frac{q}{q-1}\log q-\log(q-1))-4.83$.
+Indeed, the frame term is $\log(3|R|/2)\le\log6$.
+
+\newpage
+{\Large\bfseries 2 \quad Choosing local gains\par}
+Fix $p$, normalize $\vp(p)=1$, and write
+\[
+ x=\vp(T),\qquad k=\vp(T-1),\qquad e=\ip{p=2},\qquad \eta=\ip{p=3}.
+\]
+Write $\cJ(z;a,b)$ when $\vp(z)=a$ and $\vp(\partial z)\ge b$ for every
+\src{Jets}{jet} $\partial$ in the cyclic inequality. These are maps from
+$\overline{\mathbb Q}_p$ to $\mathbb C_p$ whose errors in additivity and
+the product rule are bounded in norm by $\max(|u|_p,|v|_p)$ and
+$|u|_p|v|_p$, respectively, on any inputs $u,v$. The bounds below hold
+for both roots in every embedding.
+
+\subhead{The inactive case}
+Use this case when $k<2$ for $p\ge5$, or $k<3$ for $p=2,3$.
+The \src{Jets/Cast}{integer estimates} give
+$\cJ(T;x,x-\ip{x>0})$. For a unit, integrality gives the stronger
+derivative floor $0$ in place of $-1$. The
+\src{Jets/Algebra}{power extraction lemma} applied to $z^2=T$ gives
+\[
+ \cJ(z;x/2,x/2-D),\qquad D=e+\ip{x>0}.
+\]
+The inactive clause permits each root to contribute
+\begin{equation}
+ g_p(T)=-\tfrac{\eta}{2}+\min(0,x/6-D).
+ \label{inactive}
+\end{equation}
+Indeed the two entries of its minimum are
+$-\eta/2$ and $\eta/2-\eta-D+|x/2|/3$.
+
+\subhead{The active case}
+Otherwise $x=0$. Apply
+\src{Jets/Peel}{\texttt{JExact.peel\_sq\_one}} to
+$\cJ(z^2-1;k,k-1)$, using $e<k$ and $e\le k-e$.
+After choosing the sign of $z$, this yields
+$\cJ(z-1;u,u-1)$ and $\cJ(-z+1;u,u-1)$ for $u=k-e$.
+
+Use the short flag at $z$ and the long flag at $-z$. In the
+\src{Cyclic/Cover}{hexagonal shape} the flag contents $f$ are
+$\eta/2$ and $0$, respectively. The corresponding log weights $\sigma$
+are $\frac14\log(4/3)$ and $\frac14\log12$. Set
+\[
+ c=u-\tfrac32\eta,\qquad d=c-1 .
+\]
+Here $u-\eta>\eta/2$, $c\ge1$ and $0\le d\le c$.
+The depth of a flag is $u-\eta+\eta/2-2f\ge c$, so its depth minus one
+is at least $d$. In particular, $p\ge5$ and $k=2$ give the admissible
+choice $(c,d)=(2,1)$.
+
+The active clause permits the individual gain
+\[
+ 2f+\frac{2}{q-1}\left(\exp(-\sigma/2)\sqrt q\sqrt{d(2c-d)}-c\right).
+\]
+The mean over the two flags is $\eta/2+\frac45(A_0\sqrt{c^2-1}-c)$,
+where
+\[
+ A_0=\tfrac12\sqrt{7/2}\big((3/4)^{1/8}+12^{-1/8}\big)>1.588 .
+\]
+Replacing $A_0$ by this rational lower bound gives
+\begin{equation}
+ g_p(T)=\tfrac{\eta}{2}+J(c),\qquad
+ J(c)=\tfrac{794}{625}\sqrt{c^2-1}-\tfrac45c .
+ \label{active}
+\end{equation}
+Equations \eqref{inactive} and \eqref{active} give zero outside the prime divisors
+of $6T(T-1)$, as required in \eqref{single}.
+
+\newpage
+{\Large\bfseries 3 \quad Combining the two orientations\par}
+Let $\lambda=47/100$, $k=\vp(W)$ and $G_p=g_p(X)+g_p(1-X)$.
+Coprimality of $X$ and $X-1$ implies that the two ordered pairs
+$(\vp(T),\vp(T-1))$ are $(k,0)$ and $(0,k)$ in some order.
+We will prove
+\begin{equation}
+ G_p\ge\lambda k-
+ \begin{cases}
+  4 & p=2,\\
+  3 & p=3,\\
+  \cL(k)&p\ge5.
+ \end{cases}
+ \label{combined}
+\end{equation}
+
+\subhead{A squared test valid on an entire interval}
+Put $a=794/625$ and $h=\lambda+4/5=127/100$. For $E\ge0$ define
+\[
+ M(j,E)=a^2(j^2-1)-(hj-E)^2 .
+\]
+If $c\ge j\ge1$ then
+\[
+ M(c,E)-M(j,E)=(c-j)\big((a^2-h^2)(c+j)+2hE\big)\ge0 .
+\]
+Consequently $M(j,E)\ge0$ implies $J(c)\ge\lambda c-E$ for all $c\ge j$.
+This single computation will also handle arbitrarily large orders.
+
+For every threshold $j\ge2$ in the table of \eqref{pair}, set
+$E_j=\cL(j)+\min(0,j/6-1)$. Each $E_j$ is nonnegative.
+For the exceptional primes also use $E_{3/2}=1/2$. Direct rational
+arithmetic gives the following lower bounds, with the entries rounded down.
+\[
+\small
+\begin{array}{@{}lrrrrrrrrrrr@{}}
+\toprule
+j&3/2&2&3&4&5&6&8&10&20&30&40\\
+\lfloor 10^5 M(j,E_j)\rfloor
+ &4337&321&168&890&1240&1184&982&809&1117&6252&1193\\
+\bottomrule
+\end{array}
+\]
+
+\subhead{Primes at least five}
+If $k=0$ both gains vanish. If $k=1$ both are inactive and their sum is
+$-5/6\ge\lambda-1.304$. If $k\ge2$, take the last threshold $j\le k$.
+One orientation is active, the other inactive. Since $\cL(k)=\cL(j)$,
+\[
+ \begin{aligned}
+ G_p&=J(k)+\min(0,k/6-1)\\
+ &\ge\lambda k-E_j+\min(0,j/6-1)=\lambda k-\cL(k).
+ \end{aligned}
+\]
+The threshold $40$ covers the entire final interval.
+
+\subhead{The exceptional primes}
+When $k\le2$ both orientations are inactive. At $2$ one gain is at least
+$-2$ and the other is $-1$. At $3$ one is at least $-3/2$ and the other
+is $-1/2$. These bounds suffice since $2\lambda<1$.
+
+When $k\ge3$, the active depth is $k-1$ at $2$ and $k-3/2$ at $3$.
+Using the squared test at $j=3/2$ in both cases gives
+\[
+ \begin{aligned}
+ G_2&\ge\lambda(k-1)-1/2-2\ge\lambda k-4,\\
+ G_3&\ge 1/2+\lambda(k-3/2)-1/2-3/2\ge\lambda k-3 .
+ \end{aligned}
+\]
+This proves \eqref{combined} for all primes.
+
+\newpage
+{\Large\bfseries 4 \quad Summation and numerical checks\par}
+Multiply \eqref{combined} by $\log p$ and sum over primes. The identity
+$\sum_p\vp(W)\log p=\log W$ and the two instances of \eqref{single} give
+\[
+ \lambda\log W-\sum_{\substack{p\mid W\\p\ge5}}\cL(\vp(W))\log p
+ -4\log2-3\log3
+ \ \le\ \sum_pG_p\log p\ \le\ \tfrac13\log W+2C .
+\]
+Both applications are valid since $\log X\ge\log(X-1)\ge27$.
+The coefficient is $\lambda-1/3=41/300$. The additive constant satisfies
+\[
+ 2C+4\log2+3\log3
+ =0.002+4\log3+4\log2+2\max(0,\log6+B)<9.454<10 .
+\]
+This proves \eqref{pair}. Every prime divisor of $W$ is at most $X$,
+so the sum can equivalently run over all primes $5\le p\le X$.
+
+\subhead{Rational checks for the two transcendental bounds}
+For $A_0$ use the respective lower bounds
+$1.870828$, $0.964678$ and $0.732997$ for
+$\sqrt{7/2}$, $(3/4)^{1/8}$ and $12^{-1/8}$. They follow by raising to
+powers $2,8,8$. Half the first times the sum of the other two is
+$1.58802896245$.
+
+For the logarithms, let $y=(u-1)/(u+1)$ for $u>1$. The geometric
+tail estimate gives
+\[
+ 0\le\log u-2\sum_{i=0}^{31}\frac{y^{2i+1}}{2i+1}
+ \le\frac{2y^{65}}{65(1-y^2)} .
+\]
+The resulting intervals lie between the successive multiples of $10^{-6}$
+specified below.
+\[
+\begin{array}{@{}lrrrrr@{}}
+\toprule
+u&2&3&6&7/2&5/2\\
+\lfloor 10^6\log u\rfloor&693147&1098612&1791759&1252762&916290\\
+\bottomrule
+\end{array}
+\]
+Using $B=\frac{24}{5}\log(7/2)-2\log(5/2)-4.83$ gives the stated bound.
+
+\subhead{Sources and the formal argument}
+We use the \src{Main}{OpenAI Beal development} at revision
+\src{Main}{\texttt{d8a83e95}}.
+The analytic input is the proposition \texttt{Cyclic.Global Shape.Local}.
+The proof applies \src{Cyclic/Bridge}{\texttt{global\_of\_spectral}}
+to \src{SpectralBound/Inequality}{\texttt{Spectral.inequality}} and
+\src{Cyclic/LocalEstimate}{\texttt{localBridge}}. This isolates the
+precise result needed here from the rest of the Beal argument.
+
+The following modules in \texttt{Hickerson} give the proof of \texttt{Hickerson.pair}.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Module} & \textbf{Role}\\
+\midrule
+\texttt{SpectralLocal}, \texttt{SpectralPlaces} & Verify local gains for both roots\\
+\texttt{SpectralGlobal} & Apply the global bound to $T$\\
+\texttt{SpectralScore}, \texttt{SpectralGain} & Prove the threshold test and \eqref{combined}\\
+\texttt{SpectralPair} & Sum the two orientations\\
+\texttt{Spectral} & Supply the cyclic inequality\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\small
+For the history of using both orientations in factorial equations and the
+order-two choice $(2,1)$, see J.~S.~Hartley,
+\href{https://github.com/jon-hartley/brocard-ramanujan-erdos393/blob/e7309fdd31d43af9bf713ee5cbfb9cfec960f097/paper/Brocard393_Hartley.pdf}{\emph{Resolving Brocard--Ramanujan and Erd\H{o}s 393}},
+\S\S2--4, December 2026. Here the choice $q=7/2$ yields the decreasing
+loss schedule used for products of factorials.
+\end{document}
+

@@ -1,0 +1,16 @@
+SmallTable 3103 bytes
+SmallData2 334568 bytes
+  40 bands, 139 strips, 1077 boxes, 52820 CRT tuples
+SmallData3 37213 bytes
+  32 bands, 68 strips, 160 boxes, 3378 CRT tuples
+SmallData4 13777 bytes
+  23 bands, 58 strips, 58 boxes, 928 CRT tuples
+SmallData5 4118 bytes
+  15 bands, 16 strips, 16 boxes, 576 CRT tuples
+SmallData7 3172 bytes
+  10 bands, 10 strips, 10 boxes, 810 CRT tuples
+
+d = 2..2: 66 intervals, 100 relations
+d = 3..4: 25 intervals, 25 relations
+d = 5..12: 16 intervals, 16 relations
+LargeTable.lean reproduced exactly.

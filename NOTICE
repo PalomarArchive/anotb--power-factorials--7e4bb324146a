@@ -1,0 +1,26 @@
+Uniform finiteness for powers of factorials and Hickerson's conjecture
+Independent Lean proof prepared by Codex with Rahil Banthia, December 2026.
+Distributed under the Apache License, Version 2.0. See LICENSE.
+
+OAI/ consists of 803 dependency modules from OpenAI, openai/math,
+https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI
+licensed under Apache-2.0. The originals use Lean 4.34.1.
+For the portable proof, four files were ported to Mathlib 0653561 on
+Lean 4.35.0-rc2. See provenance/oai-port.patch for every difference, and
+provenance/oai-files.json for SHA-256 values after LF normalization.
+These changes follow the compatibility notes of Jonathan S. Hartley at
+https://github.com/jon-hartley/brocard-ramanujan-erdos393/blob/e7309fdd31d43af9bf713ee5cbfb9cfec960f097/palomar/OAI/PATCHES.md
+
+Hickerson/Statements.lean and Solution.lean reproduce the definition and
+three statements in Formal Conjectures, copyright 2025 The Formal
+Conjectures Authors, under Apache-2.0. The proofs, exact-list theorems
+and supporting declarations are additions.
+https://github.com/google-deepmind/formal-conjectures/blob/eba4bb653e77d345ced35adab1a25d20ca460701/FormalConjectures/ErdosProblems/373.lean
+
+Power373/ is the additional proof for all positive powers, with no
+lower bound on the multiplicity of the largest factor. It uses the
+pair estimate in Hickerson/Spectral.lean. Chufeng Xiao's classification
+for a single block of composites motivated the comparison in this note.
+The exact four-solution list for exponent one had already been released
+by Xiao. Siddhartha Mahajan released a proof of the two-factor case.
+No modules from either proof are imported. See paper/powers.pdf.
