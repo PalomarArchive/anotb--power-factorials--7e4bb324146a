@@ -73,7 +73,7 @@ The last command is an independent arithmetic check of the exponent-one tables. 
 
 ## Sources and credits
 
-[Rahil Banthia](https://github.com/anotb) directed the project. OpenAI Codex developed the arguments, wrote the Lean proofs, generated the certificates and drafted the paper. Gemini 4 Neon reviewed the exposition. The [source record](formalization.yaml) describes the prior work, automation and review. No claim of priority or human peer review is made.
+[Rahil Banthia](https://github.com/anotb) directed the project. OpenAI GPT 6.3 Astra developed the arguments, wrote the Lean proofs, generated the certificates and drafted the paper. Gemini 4 Neon reviewed the mathematics and exposition. The [source record](formalization.yaml) describes the prior work, automation and review. No claim of priority or human peer review is made.
 
 [Prizmic](https://zenodo.org/records/25135074) proved finiteness at exponent one via $abc$, and [Mahajan](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000145&version=1) proved the two-factor case. The uniform theorem here treats unequal block lengths for arbitrary exponents. [Chen's Theorem 1.1(2)](https://zenodo.org/records/25436072) gives a related result under a consecutive-integer $abc$ bound with the number of factors on the left fixed. The paper describes the differences and the related height estimates of Tariolle and Hartley.
 

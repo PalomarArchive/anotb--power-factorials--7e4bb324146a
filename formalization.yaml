@@ -114,10 +114,10 @@ related_formalizations:
 automation:
   methods:
     - method: agent
-      models: [OpenAI GPT-6.3 Astra]
+      models: [OpenAI GPT 6.3 Astra]
       framework: OpenAI Codex
       tool_setup: >-
-        Codex developed the mathematical arguments, wrote and compiled
+        OpenAI GPT 6.3 Astra developed the mathematical arguments, wrote and compiled
         Lean code, generated certificates, drafted the exposition and
         prepared the comparison and registry package.
     - method: agent
@@ -136,9 +136,9 @@ fidelity:
     is a mathematical consequence, not a separate Lean statement.
 review:
   status: agent-reviewed
-  reviewers: [OpenAI Codex, Google Gemini 4 Neon]
+  reviewers: [OpenAI GPT 6.3 Astra, Google Gemini 4 Neon]
   notes: >-
-    Distinct Codex reviews examined mathematical steps and the finite
-    arithmetic. Gemini reviewed the exposition. The Lean proofs and the
+    Separate Astra reviews examined mathematical steps and the finite
+    arithmetic. Gemini 4 Neon reviewed the mathematics and exposition. The Lean proofs and the
     comparison statements were checked separately. We make no claim of
     independent human peer review or priority.
