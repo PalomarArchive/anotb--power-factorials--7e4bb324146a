@@ -1,5 +1,6 @@
 Uniform finiteness for powers of factorials and Hickerson's conjecture
-Independent Lean proof prepared by Codex with Rahil Banthia, December 2026.
+Independent Lean proof developed with OpenAI GPT 6.3 Astra under the direction
+of Rahil Banthia. Gemini 4 Neon reviewed the manuscript. December 2026.
 Distributed under the Apache License, Version 2.0. See LICENSE.
 
 OAI/ consists of 803 dependency modules from OpenAI, openai/math,

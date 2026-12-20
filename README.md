@@ -50,7 +50,7 @@ Read the [proof](paper/classification.pdf), [consecutive-pair estimate](paper/sp
 
 The four-solution classification was proved here independently. Xiao [released the list and the single-block theorem](https://github.com/xiaocf0610/hickerson-lean/blob/a9c206a974697f5e3aa4887ba75e8eedebfbb32a/proof/formal/upstream/Hickerson/Audit.lean#L43) on December 20, 2026, before this work began. We located that repository after our first successful full build for exponent one. The comparison with Xiao motivated the subsequent work on arbitrary powers. The [two-factor case by Siddhartha Mahajan](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000145&version=1) and [finiteness via abc](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000022&version=1) have separate proofs. No priority claim is made.
 
-Codex produced the argument, code and mathematical notes for Rahil Banthia. The paper cites the height methods of OpenAI, Tariolle and Hartley. [NOTICE](NOTICE) records source attributions and the four compatibility changes for this toolchain.
+Rahil Banthia directed the project. OpenAI GPT 6.3 Astra developed the arguments, wrote the Lean proofs and drafted the papers. Gemini 4 Neon reviewed the mathematics and exposition. The paper cites the height methods of OpenAI, Tariolle and Hartley. [NOTICE](NOTICE) records source attributions and the four compatibility changes for this toolchain.
 
 ## Reproduction
 
