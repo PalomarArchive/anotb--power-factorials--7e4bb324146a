@@ -45,3 +45,6 @@ leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
 
 [[lean_lib]]
 name = "Checked"
+
+[[lean_lib]]
+name = "Challenge"

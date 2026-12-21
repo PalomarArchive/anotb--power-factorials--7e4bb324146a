@@ -1,0 +1,30 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Checked",
+  "theorem_names": [
+    "Hickerson.Six.six",
+    "Hickerson.ShiftPair.orders",
+    "Separated.exclude",
+    "Separated.uniform_bound",
+    "Separated.finite_generation",
+    "Separated.exact_generation",
+    "Separated.formulas_iff",
+    "Separated.mixedNineTen_injective",
+    "Separated.pureSixteen_injective",
+    "Separated.fiveFormulas_card",
+    "Separated.primitive_formulas_iff",
+    "Separated.through_128",
+    "Separated.five_through_128",
+    "Separated.cutoff_bound",
+    "Separated.residual",
+    "Separated.classification_iff",
+    "Ordered.polynomial_bound",
+    "Ordered.finite"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

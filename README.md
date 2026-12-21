@@ -1,6 +1,6 @@
 # Equal products of factorials
 
-Rahil Banthia · [Separated products](paper/separated.pdf) · [Paired products](paper/ordered.pdf) · [Lean proofs](Checked.lean) · [Verification](verification/README.md)
+Rahil Banthia · [Separated products](paper/separated.pdf) · [Paired products](paper/ordered.pdf) · [Lean proofs](Checked.lean) · [Verification](verification/README.md) · [Statements](Challenge.lean) · [Sources](formalization.yaml)
 
 The identity $10!=7!\,6!$ is one way to write a factorial as a product of smaller factorials. What happens if **both sides can have as many factors as we like**?
 
@@ -84,4 +84,15 @@ The first three commands require Lean. The numerical cross-check uses Python 3.1
 
 For optional regeneration in read-only mode, run `python scripts/SmallGen.py --check` and `python scripts/gen_large.py --check`. The second generator uses python-flint 0.9.0. A different set of valid relations is possible with another version of the lattice reduction library.
 
-The Lean sources contain the proofs. Independent comparison statements are kept outside the build. Axiom reports should list only `propext`, `Classical.choice` and `Quot.sound`.
+## Scope of this comparison
+
+The [eleven earlier statements](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000040&version=1) cover Hickerson’s list and powers of a single factorial. They retain their original Palomar registration.
+
+The [new comparison](products/comparator.json) selects eighteen further statements from the [v1.2.0 release](https://github.com/anotb/power-factorials/releases/tag/v1.2.0). Two concern prime divisors of shifted integers. Fourteen cover separation of the two lists, their primitive identities and the exact classification through 128. Two give the quantitative bound and finiteness for paired lists. [Challenge.lean](Challenge.lean) states them independently using Mathlib alone. Only those detached statements have placeholders. The proofs in [Checked.lean](Checked.lean) and its imports use the three standard Lean axioms and never import the comparison file.
+
+To compare these eighteen statements using the pinned toolchain, run the following on Linux with bubblewrap available.
+
+```sh
+lake build Checked Challenge
+lake comparator --config products/comparator.json
+```

@@ -1,0 +1,139 @@
+version: "v0.4"
+project:
+  name: "Equal products of factorials with a gap between the arguments"
+  description: >-
+    Suppose two nonempty lists of integers at least two give equal
+    products of factorials. If every left argument is at least two larger
+    than every right argument, one absolute constant bounds all the
+    arguments, independently of both lengths and all repetitions. Every
+    identity factors into members of a finite set of primitive identities
+    with a common cutoff. For arguments through 128 there are exactly five
+    primitives, and we give all solutions in that range. The unrestricted
+    enumeration remains open in this formalization. We also allow overlap
+    between the lists. Pair the s arguments on the shorter side with the
+    s largest on the longer side so that each left argument exceeds its
+    partner by at least two. For each ε > 0 the sum of unpaired arguments
+    and the logarithm of every paired argument are O_ε(s^(2+ε)).
+    Consequently there are only finitely many such identities for fixed s.
+  authors: [Rahil Banthia]
+  responsible_maintainers: [Rahil Banthia]
+  license: Apache-2.0
+classification:
+  arxiv: [math.NT]
+  msc2020: [11D61, 11A25, 11N25]
+sources:
+  - title: Separated products of factorials
+    authors: [Rahil Banthia]
+    type: paper
+    id: https://github.com/anotb/power-factorials/blob/da544e84540a826b90e530d7a10c4962ef1878ba/paper/separated.pdf
+    relationship: formalizes
+    note: The main theorem and finite generation for a common gap, with two auxiliary estimates for shifted integers and an exact initial classification in Lean.
+  - title: Polynomial bounds for paired factorial products
+    authors: [Rahil Banthia]
+    type: paper
+    id: https://github.com/anotb/power-factorials/blob/da544e84540a826b90e530d7a10c4962ef1878ba/paper/ordered.pdf
+    relationship: formalizes
+    note: The main quantitative bound and finiteness for fixed pair count. The extra estimate involving Chen's constant is not selected separately.
+  - title: Hickerson's conjecture and powers of factorials
+    authors: [Rahil Banthia]
+    type: paper
+    id: https://github.com/anotb/power-factorials/blob/0c18f3fc71e73e2b027c76bc0ba819a902fa8b38/paper/factorials.pdf
+    relationship: builds-on
+    note: Our earlier work allowed a power of one factorial. The new arguments may differ on both sides.
+  - title: Equal products of factorials of unequal lengths
+    authors: [Jingzhi Chen]
+    type: paper
+    id: https://zenodo.org/records/25436072
+    relationship: adapts
+    note: >-
+      Theorem 1.1(2) of version 1.1 proves finiteness with fixed shorter
+      length under a radical estimate for consecutive integers. We adapt
+      Chen's weight and digit-sum argument for the quantitative theorem.
+  - title: Product of factorials equal another product of factorials
+    authors: [Wataru Takeda]
+    type: paper
+    id: https://doi.org/10.1007/s41980-024-00906-8
+    relationship: background
+    note: The general question permits interlacing. Both of our gap conditions impose restrictions.
+  - title: Products of factorials which are products of factorials
+    authors: [Saša Novaković]
+    type: paper
+    id: https://arxiv.org/abs/2602.23838
+    relationship: background
+    note: Finiteness under explicit abc with restrictions on the lengths and their ratios.
+  - title: Hickerson's conjecture and products of consecutive composite integers
+    authors: [Chufeng Xiao]
+    type: paper
+    id: https://github.com/xiaocf0610/hickerson-lean/blob/a9c206a974697f5e3aa4887ba75e8eedebfbb32a/paper/hickerson.tex
+    relationship: background
+    note: Earlier proof of the exponent-one list and the classification for powers of a single block, including the primitive square identity at 9.
+  - title: "Beal's conjecture, Lean development and scope"
+    type: other
+    authors: [OpenAI]
+    id: https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/385.md
+    relationship: adapts
+    note: The estimates for shifts use OpenAI's cyclic height inequality.
+  - title: The abc conjecture
+    type: paper
+    authors: [OpenAI]
+    id: https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/paper.pdf
+    relationship: builds-on
+    note: The paired proof uses the consecutive-integer case of the multiplicative abc theorem through the pinned Lean proof.
+  - title: "A Lean proof of the Brocard–Ramanujan conjecture"
+    authors: [F. Tariolle]
+    type: paper
+    id: https://arxiv.org/abs/2612.26449
+    relationship: background
+    note: Use of two orientations in a related application of the cyclic inequality.
+  - title: "Resolving Brocard–Ramanujan and Erdős 393"
+    authors: [Jonathan S. Hartley]
+    type: paper
+    id: https://github.com/jon-hartley/brocard-ramanujan-erdos393/blob/e7309fdd31d43af9bf713ee5cbfb9cfec960f097/paper/Brocard393_Hartley.pdf
+    relationship: background
+    note: Related height estimates and guidance on the OpenAI dependency port.
+related_formalizations:
+  - id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000040&version=1
+    relationship: builds-on
+    note: The eleven original statements keep their prior registration. This submission selects only the eighteen additional declarations.
+  - id: https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI
+    relationship: builds-on
+    note: We include 1059 modules. Four compatibility changes for this Mathlib pin are recorded in provenance/oai-port.patch.
+  - id: https://github.com/xiaocf0610/hickerson-lean/tree/a9c206a974697f5e3aa4887ba75e8eedebfbb32a
+    relationship: independent
+    note: The four original factorizations and the square identity were known. We use no modules from Xiao.
+  - id: https://github.com/google-deepmind/formal-conjectures/blob/eba4bb653e77d345ced35adab1a25d20ca460701/FormalConjectures/ErdosProblems/373.lean
+    relationship: adapts
+    note: The original exponent-one definition and statements appear in the underlying proof tree. This comparison covers extensions.
+status:
+  scope: All eighteen selected results are unconditional. The classification of all primitive solutions is restricted to arguments through 128.
+  sorry_count: 0
+  sorry_in_definitions: false
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI GPT 6.3 Astra]
+      framework: OpenAI Codex
+      tool_setup: Developed the arguments, certificates and Lean proofs and prepared the manuscripts, comparison and registry package.
+    - method: agent
+      models: [Google Gemini 4 Neon]
+      framework: Antigravity
+      tool_setup: Reviewed the two manuscripts and suggested separating the two terms in the paired bound.
+  notes: Rahil Banthia directed the investigation. See NOTICE and the provenance documents for source credits.
+fidelity:
+  divergences: >-
+    Separated identities are pairs of multisets, so order does not count.
+    The classification through 128 permits arbitrarily many repetitions.
+    The general result gives a finite exceptional set without proving that
+    it is empty. The paired statement uses a list of ordered pairs and an
+    unpaired list. Its hypotheses ensure the partners are the largest
+    arguments on that side, allowing ties. The explicit dependence on a
+    radical constant in the paper is not a separate comparison target.
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI GPT 6.3 Astra, Google Gemini 4 Neon]
+  notes: >-
+    The mathematics and exposition of both extensions underwent agent
+    review. We checked the selected statements separately against the
+    proofs with Lean, con-ron and NanoDa. There is no claim of human
+    peer review or priority.
