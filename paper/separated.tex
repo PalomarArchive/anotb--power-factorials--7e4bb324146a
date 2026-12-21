@@ -1,0 +1,478 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=.91in,bottom=.97in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype,needspace,hyperref}
+\definecolor{ink}{HTML}{163751}
+\definecolor{link}{HTML}{00605C}
+\hypersetup{colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,
+pdfauthor={Rahil Banthia},pdftitle={Separated products of factorials}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\itshape Separated products of factorials}
+\fancyhead[R]{\small\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.25pt plus 0.4pt}
+\setlength{\emergencystretch}{1.2em}
+\AtBeginDocument{\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}}
+\setlength{\headsep}{15pt}
+\raggedbottom
+\clubpenalty=9000\widowpenalty=9000
+\newcommand{\lgx}{\log_2}
+\newcommand{\vp}{v_p}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\ip}[1]{\mathbf 1_{#1}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\cl}[1]{\left\lceil #1\right\rceil}
+\newcommand{\subhead}[1]{\par\needspace{3\baselineskip}\smallskip\noindent{\bfseries #1.}\enspace}
+\newcommand{\head}[1]{\subhead{#1}}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{cor}{Corollary}
+
+\title{\bfseries Separated products of factorials}
+\author{Rahil Banthia\thanks{Rahil Banthia directed the project.
+OpenAI GPT 6.3 Astra developed the proof, implemented it in Lean and
+drafted the paper. Gemini 4 Neon reviewed the argument and exposition.}}
+\date{December 2026 }
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose two products of factorials are equal and every argument
+on the left exceeds every argument on the right by at least two.
+For nonempty lists with arguments at least two, we prove that an
+absolute constant bounds every argument, independently of the
+lengths and multiplicities. Every such identity factors into
+members of a finite set of primitive identities. The proof combines
+a prime divisor estimate for consecutive integers with two intervals
+on opposite sides of the gap. We formalize the result in Lean.
+\end{abstract}
+
+\section{The question}
+
+Hickerson's list, recorded by Erd\H{o}s \cite[p.~28]{erdos}, consists of
+the following four ways to write $n!$ as a product of factorials
+with arguments between $2$ and $n-2$.
+\[
+ 9!=7!\,3!\,3!\,2!,\qquad
+ 10!=7!\,6!=7!\,5!\,3!,\qquad
+ 16!=14!\,5!\,2!.
+\]
+Xiao \cite{xiao} proved this list complete and classified powers
+of a single block of consecutive composite integers. Allowing powers
+on the left gives a fifth example, $(9!)^2=(7!)^2(3!)^3\,4!$. The unrestricted powers $(n!)^e$ admit a common
+bound on $n$ \cite{powers}.
+
+Allowing \emph{different} factorials on the left gives, for example,
+\[
+        9!\,10!=(7!)^2\,6!\,(3!)^2\,2!.
+\]
+This example comes from multiplying two of the displayed identities.
+
+\begin{thm}\label{main}
+Let $X,Y$ be nonempty finite multisets of integers at least $2$ with
+\begin{equation}\label{eq}
+  \prod_{x\in X}x!=\prod_{y\in Y}y!,\qquad
+  \min X\ \ge\ \max Y+2.
+\end{equation}
+Every argument in $X$ or $Y$ is bounded by an absolute constant,
+independent of both cardinalities. In fact,
+$\log\log n<10^{100}$ and $\max X<2n$ for every integer $n$ in
+$[\max Y+2,\min X]$.
+\end{thm}
+
+
+Call \eqref{eq} \emph{primitive} if no nonempty submultisets
+$X'\le X$, $Y'\le Y$ with $(X',Y')\ne(X,Y)$ have equal factorial
+products. Call an integer $n\in[\max Y+2,\min X]$ a \emph{cutoff}.
+
+\begin{cor}\label{gen}
+Only finitely many primitive identities satisfy \eqref{eq}.
+The identities satisfying \eqref{eq} are precisely the nonempty
+products of those primitives that share a cutoff.
+\end{cor}
+\begin{proof}
+By Theorem~\ref{main}, we may record the multiplicities of the
+arguments on both sides as a vector in $\mathbb N^{2C}$ for one
+fixed bound $C$. Distinct primitive vectors are incomparable in the
+coordinatewise order. Dickson's lemma gives finiteness.
+
+Split any nonprimitive identity into a proper subidentity and its
+complement. Cancellation leaves equal products. Since every factor
+exceeds one, both remaining lists are nonempty. Strong induction on
+$|X|$ applies to both pieces, which inherit every cutoff of the
+original identity. Conversely, multiplication preserves a common cutoff.
+\end{proof}
+
+The cutoff matters. Multiplying the identities for $9!$ and $16!$
+puts $9!$ on the left and $14!$ on the right.
+\subhead{Scope}
+Dropping the gap to one would allow $n!=(n-1)!\,r!$ at $n=r!$
+for arbitrarily large $r$. Takeda's question \cite{takeda} allows
+the two lists to interlace. Novakovi\'c \cite{novakovic} obtains
+finiteness under an explicit $abc$ hypothesis with fixed lengths
+and restrictions on ratios of block lengths. Chen \cite{chen}
+constructs infinite families with interlacing and gives a
+finiteness criterion under a consecutive-integer radical estimate
+for fixed $|X|$ and variable $|Y|$. His positive result only requires
+a gap between corresponding arguments after sorting. We impose
+a common gap and let both lengths vary. Corollary~\ref{gen} gives
+neither an enumeration nor uniqueness of decomposition.
+
+\subhead{Cancellation}
+Fix $n$ as in the theorem and set $m=\max X$. Bertrand's postulate
+gives a prime $\ell$ in $(m/2,m]$. It occurs in the product on the
+right, so $\ell\le\max Y<n$. All arguments are below $2\ell$.
+Each $x!$ on the left contains $\ell$ exactly once, while on the right
+$v_\ell(y!)$ is one for $y\ge\ell$ and zero otherwise. Thus exactly
+$|X|\ge1$ right arguments are at least $\ell$. Pair them in any order with the left arguments and
+cancel. The identity becomes
+\begin{equation}\label{blocks}
+       \prod_i W(k_i,d_i)=\prod_{u\in U}u!, \qquad
+       W(k,d)=k(k-1)\cdots(k-d+1).
+\end{equation}
+For each pair $x,y$ we have $k=x$, $d=x-y$. Since $y\ge\ell>m/2\ge k/2$,
+\begin{equation}\label{span}
+      n\le k<2n,\qquad 2\le d\le k/2,\qquad k-d\le n-2 .
+\end{equation}
+The residual arguments $u$ lie in $[2,n-2]$. Every block in
+\eqref{blocks} contains $n-1,n$. For powers of a single factorial
+\cite{powers}, all blocks end at $n$. Here a block can grow to
+either side. We choose one prime on each side so that at least one
+divides every sufficiently long block. Two applications of the same
+additive inequality then bound the primes in $n(n-1)$ and the
+arguments in $U$, in that order.
+
+\section{Two intervals at each length}
+
+We argue by contradiction. Write $H=\log n$ and assume
+$\log H\ge10^{100}$. All logarithms are natural. We use
+$H\ge10^{200}$, $H\ge10^{100}(\log H)^2$ and $n\ge2H^6$,
+which follow from the exponential series. For a prime $p$ let
+$v_p(a)$ denote its order in $a$.
+
+The arithmetic input is the following consequence of OpenAI's
+cyclic height inequality \cite{openai}, used in both orientations as
+in \cite{tariolle,hartley}. For an integer $x$ with
+$\log(x-1)\ge27$, set $Z=x(x-1)$. Then
+\begin{equation}\label{pair}
+ \frac{41}{300}\log Z
+ \le 10+1.304\sum_{\substack{p\ge5\\1\le v_p(Z)\le39}}\log p.
+\end{equation}
+Indeed the more precise bound in \cite[\S2]{powers} uses a table
+of losses at most $1.304$, vanishing for orders at least $40$.
+The Lean proof of that bound is included as \code{Hickerson.pair}.
+We use $\theta(v)=\sum_{p\le v}\log p\le3v$. The primes in
+$(2^{i-1},2^i]$ divide $\binom{2^i}{2^{i-1}}$, so summing to
+the next power of two gives $\theta(v)<4v\log2$ for $v>1$.
+
+\begin{lemma}\label{window}
+For each integer $j$ with $10\le j\le H^4$ there are two primes
+$r,s\ge jH/300$ such that every block satisfying \eqref{span} with
+$d\ge j$ is divisible by at least one of $r,s$.
+\end{lemma}
+\begin{proof}
+Set $l=\lfloor j/2\rfloor$. Use the two intervals
+\[
+  [n-l+1,n]\qquad\text{and}\qquad[n+1,n+l].
+\]
+If $k\ge n+l$, the block contains the second. Otherwise it contains
+the first, since $d\ge2l$. We show that each interval contains a multiple
+of a prime at least $lH/100$, which suffices since $l\ge j/3$.
+
+Apply \eqref{pair} on $\lfloor l/2\rfloor$ disjoint adjacent pairs
+in one interval. The smaller member of each pair exceeds
+$n-H^4>n/e$ since $n\ge2H^6$, so its logarithm exceeds $H-1$.
+Each prime occurs in at most
+$1+\lfloor(l-1)/p\rfloor$ pairs. If the largest prime divisor
+were at most $b=lH/100$, summation would give
+\[
+ \frac{41}{300}\,2\lfloor l/2\rfloor(H-1)
+ \le 5l+1.304\bigl(3b+\log((l-1)!)\bigr).
+\]
+Here the repeated occurrences contribute at most
+$\sum_{p\le l-1}\lfloor(l-1)/p\rfloor\log p$ before multiplication
+by $1.304$. The display is impossible since $2\lfloor l/2\rfloor\ge2l/3$
+and $\log((l-1)!)\le4l\log H$.
+\end{proof}
+The same proof on the common pair gives a prime $r_0\mid n(n-1)$
+with $r_0\ge H/50$.
+
+\begin{lemma}\label{spread}
+Suppose that every prime factor of $n(n-1)$ is at most $10^{10}H$.
+Then there are primes $p<q$ dividing $n(n-1)$ with
+\[
+ p\ge H/10^4,\qquad q-p\ge H/10^{12},\qquad v_p(n(n-1))=v_q(n(n-1)).
+\]
+\end{lemma}
+\begin{proof}
+Group the contributing primes in \eqref{pair} at $x=n$ by their orders $1$ to $39$.
+One class has log sum exceeding $H/1000$, since otherwise the right side
+is at most $10+39(1.304)H/1000$. Discard primes below $H/10^4$ for
+a cost of at most $3H/10^4$. A log sum greater than $H/2000$ remains.
+Write $p,q$ for the least and greatest remaining primes.
+
+If $q-p<H/10^{12}$ then $t=q-p+1\le2H/10^{12}<p$.
+Every remaining prime divides $\binom qt$ since it divides the numerator
+$q(q-1)\cdots p$ and exceeds $t$. Evaluate the binomial expansion at
+$x=10^{-16}$ to get
+\[
+ \log\binom qt\le q\log(1+x)-t\log x
+ \le q/10^{16}+37t < H/2000.
+\]
+Here $-\log x=16\log 10<37$. This contradicts the log sum, proving the lemma.
+\end{proof}
+
+
+\section{An additive function for the large primes}
+For a positive integer $a$ and $H\le M\le H^2$ with $M$ an integer, put
+\[
+ C=\sum_{\ell<M}\frac{\log\ell}{\ell-1},\quad K=H-C-\frac35,\qquad
+ V(a)=\frac{\log a-\sum_{\ell<M}v_\ell(a)\log\ell}{K},
+\]
+where $\ell$ ranges over primes. Bounding by the sum over integers
+gives $C\le(1+\log M)\log M$ and hence $H/2<K<H$.
+The numerator is the log of the part of $a$ supported on primes
+at least $M$. Thus $V$ is nonnegative, $V(xy)=V(x)+V(y)$,
+and $V(u!)=0$ for $u<M$.
+
+For every prime $\ell$ the usual estimates from Legendre's formula give
+\begin{align}
+ \frac u{\ell-1}-1-\frac{\log u}{\log\ell}
+ &\le v_\ell(u!)\le\frac u{\ell-1},\qquad u\ge1, \notag\\
+ v_\ell(d!)&\le v_\ell(W(k,d))\le\frac d{\ell-1}+\frac {2H}{\log\ell} .\label{leg}
+\end{align}
+The first lower bound also follows by subtracting the base-$\ell$ digit
+sum before dividing by $\ell-1$. For the second line, $d!\mid W(k,d)$,
+and each power $\ell^b\le k$ has at most $d/\ell^b+1$ multiples in the block. We use $\log k\le2H$.
+
+\begin{lemma}\label{tail}
+For $2\le u\le n-2$ and blocks satisfying \eqref{span},
+\begin{align}
+ V(u!) &\le
+ \begin{cases}
+ u/100 & (u\le H^4),\\
+ (1-1/(100H))u & (u\ge H^4),
+ \end{cases}\notag\\
+ V(W(k,d))&\ge d-4M.
+ \label{tail-est}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $u\le H^4$, use $\log(u!)\le4u\log H$.
+For $u\ge H^4$, the arithmetic-geometric mean inequality gives
+$\log(u!)\le u\log((u+1)/2)\le u(H-\log2)$.
+By \eqref{leg} the total loss in the small-prime sum is at most $2MH\le u/100$.
+Thus
+\[
+ K V(u!)\le u(H-\log2-C+1/100)\le u(K-1/100).
+\]
+For the block, summing $\log(1-i/k)\ge-2i/k$ at $0\le i<d$
+gives $\log W(k,d)\ge d(H-1/2)$. Its small-prime part costs at most
+$dC+2MH$ by \eqref{leg}. Consequently
+\[
+ K V(W(k,d))\ge dK-2MH,
+\]
+which implies the stated inequality.
+\end{proof}
+
+The choice $3/5$ in the definition of $K$ lies strictly between $1/2$ and $\log2$.
+This leaves a small but uniform difference between factorials and
+long descending products. To handle shorter blocks we use one prime in each direction as well.
+
+
+\section{An inequality for every length}
+
+Let $F$ be completely additive, so $F(ab)=F(a)+F(b)$ for positive
+integers. We look for a function with opposite signs on the two
+sides of \eqref{blocks}. The following lemma produces one using
+bounds on $F$ which still allow an error on every block.
+
+\begin{lemma}\label{sep}
+Let $F$ be completely additive. Take $H\le M\le H^2$, $10^8M\le B\le H^3$ and $j\ge2$, with
+$M,j$ integers. Assume that $F(u!)\ge0$ for $2\le u\le n-2$ and
+that within this range
+\[
+ F(u!)\ \ge\
+ \begin{cases}
+   0.9u & M\le u\le H^4,\\
+   (1-1/(10000H))u & u\ge H^4 .
+ \end{cases}
+\]
+For all blocks $W=W(k,d)$ satisfying \eqref{span} suppose
+\[
+ F(W)\le d+B/10^7,\qquad F(W)\le0\ \text{if }d<j.
+\]
+Assume that primes $r,s\ge10B$, possibly equal, have the property that every
+such block with $d\ge j$ contains a multiple of $r$ or $s$.
+Then \eqref{blocks} requires all $d_i<j$ and all $u\in U$ below $M$.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{window} with $\lfloor B\rfloor$ to obtain two more primes
+$t,w\ge BH/400$ covering all lengths $d\ge B$. Here
+$\lfloor B\rfloor\ge3B/4$. The four primes need not be distinct.
+Put
+\[
+ a=B/10^6,\qquad e=a/r+a/s,\qquad
+ G=F-a(v_r+v_s)-4a(v_t+v_w)-(1-e)V.
+\]
+In particular $e\le2\cdot10^{-7}$ and $M\le a/100$.
+
+On a factorial $u!$ with $u<M$ all four orders and $V$ vanish.
+For $u\ge M$, each prime $z=r,s$ contributes at most
+\[
+      a v_z(u!)\le\frac{au}{z-1}
+          =\frac{a}{z}u+\frac{a}{z}\frac{u}{z-1}
+          \le\frac{a}{z}u+\frac{u}{10000H}.
+\]
+Each $z=t,w$ contributes $4a v_z(u!)\le u/(500H)$ since
+$z-1\ge2000aH$. Thus all four cost at most $eu+u/(200H)$.
+Using Lemma~\ref{tail} and the assumed lower bounds for $F$
+gives $G(u!)>0$ for $u\ge M$. For example, when $u\ge H^4$
+the remaining margin is at least
+\[
+ \left(\frac{1-e}{100}-\frac1{200}-\frac1{10000}\right)\frac uH>0.
+\]
+
+On a block with $d<j$, $G(W)\le F(W)\le0$. For $j\le d<B$,
+one of the first two primes occurs, so
+\[
+ G(W)\le d+a/10-a-(1-e)(d-4M)
+      \le -0.9a+ed+4M<0
+\]
+because $ed\le a/5$. For $d\ge B$ one of the last two primes occurs.
+At this length we count the first two primes even if the block
+extends only to one side. Each $z=r,s$ has at least $\lfloor d/z\rfloor$
+multiples in the block, giving
+\[
+ a(v_r(W)+v_s(W))\ge ed-2a .
+\]
+Consequently
+\[
+ G(W)\le d+a/10-(ed-2a)-4a-(1-e)(d-4M)<0.
+\]
+Applying $G$ to \eqref{blocks} proves the assertion. Every term on each
+side must vanish, since every term on one side is nonpositive
+and every term on the other is nonnegative.
+\end{proof}
+
+
+\section{Two applications of the inequality}
+
+\subhead{First application}
+Suppose a prime $r\mid n(n-1)$ exceeds $10^{10}H$. Take
+\[
+     F=v_2,\quad M=\lceil H\rceil,\quad B=10^9 H,
+     \quad j=2,\quad s=r.
+\]
+The factorial bounds follow from \eqref{leg}. Indeed
+$(1+\log u/\log2)/u$ decreases for $u\ge H$, and for $u\ge H^4$
+the numerator is at most $1+2H$. On a block,
+$v_2(W)\le d+2H/\log2<d+B/10^7$. The common pair supplies $r$.
+Lemma~\ref{sep} would give $d_i<2$ for all $i$, impossible since $|X|\ge1$.
+Thus every prime factor of $n(n-1)$ is at most $10^{10}H$.
+
+\subhead{Second application}
+Take $p,q$ from Lemma~\ref{spread}. Define
+\[
+  A=\left(\frac1{p-1}-\frac1{q-1}\right)^{-1},\qquad
+  F=A(v_p-v_q),\qquad
+  M=\lceil 10^{40}H\rceil,\quad B=H^2/10^{10},\quad j=p.
+\]
+The choice of $A$ makes the leading term of $F(u!)$ equal to $u$.
+We have $0<A\le10^{32}H$ and $\log q>\log p\ge(\log H)/2$.
+Each term in Legendre's formula for $v_p(u!)$ dominates the corresponding
+term for $v_q(u!)$. Thus $F(u!)\ge0$, and \eqref{leg} gives
+\[
+       F(u!)\ge u-A(1+\log u/\log p).
+\]
+For $M\le u\le H^4$ the error is at most $9A\le u/10$.
+For $H^4\le u\le n-2$ it is at most $10^{32}H(1+H)\le u/(10000H)$.
+
+For $d<p$, the common pair contains the only multiple of $p$ and
+the only multiple of $q$ in the block. Equal orders give $F(W)=0$.
+For any length $d$, using $d!\mid W$ for the subtracted valuation,
+\[
+ F(W)\le d+A\left(\frac{2H}{\log p}+1+\frac{\log d}{\log q}\right)
+       \le d+B/10^7.
+\]
+Indeed $d\le n$, and the parenthesis is at most $1+6H/\log H$.
+Finally $10\le p\le H^4$ and Lemma~\ref{window} gives two primes
+at least $pH/300\ge H^2/(3\cdot10^6)>10B$. Lemma~\ref{sep}
+now gives $u<M$ for all $u\in U$.
+
+\subhead{The contradiction}
+If some $d_i\ge10^{45}$, Lemma~\ref{window} with $j=10^{45}$
+would put a prime exceeding $M$ into the product on the left of
+\eqref{blocks}. No factorial on the right has such a divisor.
+Thus every $d_i<10^{45}$, and every block satisfies
+\[
+  \log W(k_i,d_i) < 2\cdot 10^{45} H,\qquad v_{r_0}(W(k_i,d_i))\ge1 .
+\]
+For $u\ge r_0\ge H/50$, integration and \eqref{leg} give
+\[
+ \log(u!)\ge u(\log u-1)
+ \ge (r_0-1)(\log u-1)v_{r_0}(u!)
+ >2\cdot10^{45}H\,v_{r_0}(u!).
+\]
+The last inequality uses $\log H\ge10^{100}$. For $u<r_0$
+the right side is zero. Thus the completely additive function
+$\log(\cdot)-2\cdot10^{45}H v_{r_0}(\cdot)$ is strictly negative on
+each of the $|X|\ge1$ blocks and nonnegative on every residual
+factorial. This contradicts \eqref{blocks}.
+Finally $m<2\ell\le 2\max Y<2n$ in the cancellation step, so the
+bound on $n$ bounds every argument. This proves Theorem~\ref{main}.
+\hfill$\square$
+
+
+\section{Formal verification and sources}
+
+The proof uses Lean 4.35.0-rc2 and Mathlib at revision
+\code{065356127b1d}. The three statements below use the namespace
+\code{Separated}. In the first two the inputs are unsorted lists.
+In the last one we pass to multisets to identify reorderings.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Theorem & Conclusion\\
+\midrule
+\code{exclude} & The explicit cutoff in Theorem~\ref{main}\\
+\code{uniform\_bound} & One bound on both lists, with arbitrary repetitions\\
+\code{exact\_generation} & The full statement of Corollary~\ref{gen}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+\code{Packing} carries out the cancellation, \code{Windows} proves
+Lemma~\ref{window}, and \code{Tail} and \code{Dual} prove
+Lemmas~\ref{tail} and~\ref{sep}. The two tests are in \code{Tests}.
+\code{Primitive} proves decomposition, and \code{Generation}
+applies Dickson's lemma. \code{Compatible} proves the common
+cutoff criterion. The proofs use only propositional
+extensionality, classical choice and quotient soundness. The certificate
+computations for the exact list at exponent one are unnecessary here.
+
+These modules are in \code{Separated/}. We use the proof of \eqref{pair} in
+\href{https://github.com/anotb/power-factorials/blob/0c18f3fc71e73e2b027c76bc0ba819a902fa8b38/Hickerson/Spectral.lean}{\code{Hickerson/Spectral.lean}}.
+The file \code{provenance/oai-port.patch} records four compatibility
+edits to the upstream proof. The checks in \code{Audit.lean}
+report all axioms used in the conclusions.
+
+\begin{thebibliography}{10}\footnotesize
+\setlength{\itemsep}{2pt}
+\bibitem{erdos} P. Erd\H{o}s, \href{https://users.renyi.hu/~p_erdos/1976-39.pdf\#page=4}{Problems and results on number theoretic properties of consecutive integers and related questions}, Proc. Fifth Manitoba Conference (1976), 25--44.
+\bibitem{xiao} C. Xiao,
+\href{https://github.com/xiaocf0610/hickerson-lean/blob/a9c206a974697f5e3aa4887ba75e8eedebfbb32a/paper/hickerson.pdf}{Hickerson's conjecture and products of consecutive composite integers}, 20 December 2026.
+\bibitem{powers} R. Banthia, \href{https://github.com/anotb/power-factorials/blob/0c18f3fc71e73e2b027c76bc0ba819a902fa8b38/paper/factorials.pdf}{Hickerson's conjecture and powers of factorials}, 20 December 2026.
+\bibitem{takeda} W. Takeda,
+\href{https://doi.org/10.1007/s41980-024-00906-8}{Product of factorials equal another product of factorials}, Bull. Iranian Math. Soc. 50 (2024), Art. 64.
+\bibitem{novakovic} S. Novakovi\'c,
+\href{https://arxiv.org/abs/2602.23838}{Products of factorials which are products of factorials}, arXiv:2602.23838 (2026).
+\bibitem{chen} J. Chen, \href{https://zenodo.org/records/25436072}{Equal products of factorials of unequal lengths}, version 1.1, 20 December 2026.
+\bibitem{openai} OpenAI, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/385.md}{Beal's conjecture, Lean development and scope}, revision \code{d8a83e95f278}, December 2026.
+\bibitem{tariolle} F. Tariolle, \href{https://arxiv.org/abs/2612.26449}{A Lean proof of the Brocard--Ramanujan conjecture}, 16 December 2026.
+\bibitem{hartley} J. S. Hartley, \href{https://github.com/jon-hartley/brocard-ramanujan-erdos393/blob/e7309fdd31d43af9bf713ee5cbfb9cfec960f097/paper/Brocard393_Hartley.pdf}{Resolving Brocard--Ramanujan and Erd\H{o}s 393}, December 2026.
+\end{thebibliography}
+\end{document}

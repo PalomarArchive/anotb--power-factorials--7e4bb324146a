@@ -1,9 +1,10 @@
-Uniform finiteness for powers of factorials and Hickerson's conjecture
+Equal products of factorials
+Copyright 2026 Rahil Banthia
 Independent Lean proof developed with OpenAI GPT 6.3 Astra under the direction
 of Rahil Banthia. Gemini 4 Neon reviewed the manuscript. December 2026.
 Distributed under the Apache License, Version 2.0. See LICENSE.
 
-OAI/ consists of 803 dependency modules from OpenAI, openai/math,
+OAI/ consists of 1,059 dependency modules from OpenAI, openai/math,
 https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI
 licensed under Apache-2.0. The originals use Lean 4.34.1.
 For the portable proof, four files were ported to Mathlib 0653561 on
@@ -25,3 +26,18 @@ for a single block of composites motivated the comparison in this note.
 The exact four-solution list for exponent one had already been released
 by Xiao. Siddhartha Mahajan released a proof of the two-factor case.
 No modules from either proof are imported. See paper/powers.pdf.
+
+This edition also includes the proof of the multiplicative abc theorem
+from OpenAI and its selected dependencies in OAI/. These support
+Ordered/, the quantitative theorem for paired products. The contributions
+in Ordered/ build on the argument of Jingzhi Chen for fixed length.
+https://doi.org/10.5281/zenodo.25436072
+
+AllPowers/, ShiftPair/, ShiftSix/ and Separated/ extend the arguments to
+several factorials on both sides. The uniform bound, finite generation,
+classification through 128 and finite reduction are checked in Lean.
+No enumeration of the complete primitive set beyond that range is claimed.
+
+OpenAI GPT 6.3 Astra wrote the proofs and manuscripts under the direction
+of Rahil Banthia. Gemini 4 Neon reviewed both extensions and suggested
+the sharper estimate for the arithmetic constant in the paired theorem.

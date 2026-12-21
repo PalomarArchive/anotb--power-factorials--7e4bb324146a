@@ -1,0 +1,307 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=.92in,bottom=.96in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{163751}
+\definecolor{link}{HTML}{00605C}
+\hypersetup{colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,
+  pdftitle={Polynomial bounds for paired factorial products},
+  pdfauthor={Rahil Banthia},pdfsubject={Number theory, December 2026}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\itshape Polynomial bounds for paired factorial products}
+\fancyhead[R]{\small\color{ink}\thepage}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus .5pt}
+\setlength{\emergencystretch}{1em}
+\AtBeginDocument{\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}}
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\title{\bfseries Polynomial bounds for paired factorial products}
+\author{Rahil Banthia\thanks{Rahil Banthia directed the project.
+OpenAI GPT 6.3 Astra developed the argument, wrote the code and drafted the manuscript. Gemini 4 Neon reviewed the argument and suggested the sharper dependence on the arithmetic constant.}}
+\date{December 2026 }
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose two products of factorials are equal, with all arguments at least two.
+Pair the $s$ arguments on the shorter side with the $s$ largest on the
+other side. If each exceeds its partner by at least two, the sum of
+the remaining arguments and the logarithm of each argument on the shorter
+side are $O_\varepsilon(s^{2+\varepsilon})$. We use the consecutive-integer
+case of $abc$ on pairs and triples in each factorial quotient. Under
+Chen's exponent-two hypothesis with multiplier $J$, our bound is
+$O(sJ+s^4)$ for $J\ge1$.
+\end{abstract}
+
+\section{The bound and the ordering}
+
+Let $(n_i,a_i)_{i=1}^s$ be a nonempty list of integer pairs and
+$(u_j)_{j=1}^r$ a list of integers, possibly empty. Assume
+\begin{equation}\label{conditions}
+ 2\le a_i\le n_i-2\quad(1\le i\le s),\qquad
+ 2\le u_j\le\min_{1\le i\le s}a_i\quad(1\le j\le r).
+\end{equation}
+We allow repetitions. Write $S=\sum_{j=1}^r u_j$, and suppose that
+\begin{equation}\label{identity}
+ \prod_{i=1}^s n_i! =
+ \left(\prod_{i=1}^s a_i!\right)\left(\prod_{j=1}^r u_j!\right).
+\end{equation}
+
+\begin{thm}\label{main}
+For every $\varepsilon>0$ there is a constant $C_\varepsilon>0$ such that
+every solution of \eqref{conditions}--\eqref{identity} satisfies
+\[
+ S\le C_\varepsilon s^{2+\varepsilon},\qquad
+ \log n_i\le C_\varepsilon s^{2+\varepsilon}\quad(1\le i\le s).
+\]
+For fixed $s$ there are only finitely many solutions, counting ordered
+lists and allowing all $r$.
+\end{thm}
+
+The pairs need not be sorted. After sorting both sides in decreasing
+order, the first $s$ right arguments are the $a_i$ up to ties. If the
+$i$th of these equals $a$, at least $i$ left arguments are at least
+$a+2$, so the $i$th largest left argument is at least $a+2$.
+Conversely, the sorted inequalities supply a pairing. Thus the
+ordering is exactly that in Chen~\cite[Theorem 1.1(2)]{chen}. For instance,
+$16!\,10!=14!\,7!\,6!\,5!\,2!$ qualifies even though $10<14$.
+If the ordering is dropped, Chen's Theorem 1.1(1) gives infinite families
+even with every cross-gap at least two in absolute value.
+
+Write $\rad(x)=\prod_{p\mid x}p$ over distinct prime divisors.
+Chen proves finiteness assuming $v+1\le J\rad(v(v+1))^2$ for a fixed
+positive integer $J$. With
+$M=40000s+100$, his proof bounds the largest unpaired argument by
+$\max\{J,(2^{200}M^2)^M\}$ \cite[proof of Theorem 1.1(2)]{chen}.
+We use Chen's weight with reversed sign and rescaling, his digit-sum
+estimate and his $1/40$ lower bound. A power cutoff and a count of
+consecutive triples give polynomial control of the entire sum $S$.
+
+\newpage
+\setlength{\parskip}{2.4pt plus .5pt}
+\setlength{\abovedisplayskip}{7.5pt}
+\setlength{\belowdisplayskip}{7.5pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{7pt}
+\linespread{1.01}\selectfont
+\section{A weight on factorials}
+
+All logarithms are natural. OpenAI's multiplicative $abc$ theorem
+\cite[Theorem A]{abc} gives, for each $\delta>0$, a constant $J_\delta\ge1$
+such that $z<J_\delta\rad(xyz)^{1+\delta}$ for all pairwise coprime
+positive integers $x,y,z$ with $x+y=z$. We need only the case $y=1$.
+For $1\le b\le2$ and $K\ge0$, assume
+\begin{equation}\label{pair}
+ \log(v+1)\le K+b\log\rad(v(v+1))\qquad(v=1,2,\ldots).
+\end{equation}
+\begin{prop}\label{quant}
+Under \eqref{pair}, put
+$T=\ceil{\exp(1024+K)}$. Then \eqref{conditions}--\eqref{identity} imply
+\[
+ S\le\max\{80sT,(160000e^2s)^{2b}\},\qquad \log n_i\le K+8S .
+\]
+In particular, for $b=2$ and $K=\log J$ with $J\ge1$, both bounds are
+$O(sJ+s^4)$ with absolute constants.
+\end{prop}
+
+Cancelling each $a_i!$ leaves a block of consecutive integers. We seek an
+additive function that gives $u_j!$ weight at least $u_j/40$ and bounds
+the weight of a block independently of its length.
+
+\head{Choice of scale}
+Fix any integer $R\ge T$ and set $L=\log R$.
+In particular $L\ge1024$ and $L\ge K$. Choose
+\[
+ \alpha=1-\frac1{2b},\qquad P=\ceil{\exp(\alpha L+2)}.
+\]
+Let $v_p(x)$ denote the exponent of $p$ in $x$.
+Define the completely additive functions $W$ and $D$ by
+\[
+ W(x)=\sum_{p\le P} v_p(x)\log p,\quad
+ A=\sum_{p\le P}\frac{\log p}{p-1},\quad
+ \lambda=\frac A L,\quad D(x)=W(x)-\lambda\log x .
+\]
+The choice of $\lambda$ cancels the main term in the bound for $W$ on
+an interval starting above $R$.
+
+\head{Estimates at the cutoff}
+Write $\theta(y)=\sum_{p\le y}\log p$ and let $\pi(y)$ count the primes
+through $y$. We use $\theta(y)\le4y$ and $\pi(y)\log y\le10y$ for $y\ge2$.
+Indeed $\theta(2m)-\theta(m)\le\log\binom{2m}{m}\le2m\log2$.
+Summing to the next power of two gives the first bound, and
+$\pi(y)\log y\le2\theta(y)+\sqrt y\log y$ gives the second.
+
+Legendre's formula gives $W(u!)\le uA$ for every integer $u\ge0$, and
+\begin{equation}\label{legendre}
+ 0\le uA-W(u!)\le 2\pi(P)\log u\qquad(u\ge P).
+\end{equation}
+Indeed the digit sum in base $p$, divided by $p-1$, is at most
+$1+\log u/\log p$. Its contribution to the error is therefore at most
+$\log p+\log u\le2\log u$.
+
+At $u=P$ we have $W(P!)=\log(P!)$. Use $P^P/P!\le e^P$ for the lower
+bound on $\log(P!)$ and $P!\le P^P$ for the upper bound. Then
+\[
+ \log P-1\le A\le\log P+2\pi(P)\frac{\log P}{P}\le\log P+20 .
+\]
+Since $1/2\le\alpha\le3/4$ and $\alpha L+2\le\log P\le\alpha L+3$, we get
+\begin{equation}\label{scale}
+ \frac12\le\alpha\le\lambda\le\frac78,\qquad
+ L\le P\le2e^2R^\alpha,\qquad P\le R .
+\end{equation}
+
+\newpage
+\section{What each side contributes}
+
+\begin{lemma}\label{caps}
+For integers $2\le u\le R$ we have $D(u!)\ge u/40$. For every integer $u\ge0$
+we have $D(u!)\le R$.
+\end{lemma}
+
+\begin{proof}
+For $u\le P$, $D(u!)=(1-\lambda)\log(u!)$ and
+$\log(u!)\ge(u-1)\log2\ge u/4$ when $u\ge2$.
+For $P<u\le R$ the error in \eqref{legendre} is at most $40P$, since
+$\log u\le2\log P$. Summing
+$\log j\le\log u+j/u-1$ for $1\le j\le u$ gives
+$\log(u!)\le u(\log u-1/10)$ for $u\ge2$. Hence
+\[
+ D(u!)\ge\lambda u\bigl(L-\log u+1/10\bigr)-40P .
+\]
+For $u\ge1600P$ this is at least $u/20-40P\ge u/40$. Otherwise
+$L-\log u\ge L/4-3-\log1600>100$, so $D(u!)\ge50u-40P>u/40$.
+
+For the upper bound, use the $u$th term of the exponential series,
+$R^u/u!\le e^R$. Since $W(u!)\le uA$ and $A=\lambda L$,
+\[
+ D(u!)\le\lambda\bigl(uL-\log(u!)\bigr)\le\lambda R\le R .
+ \qedhere
+\]
+\end{proof}
+
+Write $\Delta(a,k)=(a+k)!/a!$ for the product over $(a,a+k]$. We need
+an upper bound on $D(\Delta(a,k))$ independent of the length $k$.
+The following comparison is where consecutive triples enter.
+
+\begin{lemma}\label{rad}
+For integers $a\ge1$, $k\ge2$, put $X=\log\Delta(a,k)$ and
+$U=\sum_{a<x\le a+k}\log\rad(x)$. Under \eqref{pair},
+\begin{align}
+ U&\ge\frac{X}{2b}+\frac{(k-4)_+}{6b}\log a-\frac{kK}{2b},\label{lower}\\
+ W(\Delta(a,k))+U&\le X+\theta(P)+kA,\label{upper}
+\end{align}
+where $y_+=\max(y,0)$.
+\end{lemma}
+
+\begin{proof}
+Partition the interval into consecutive triples and at most two pairs.
+Use zero, one or two pairs as $k$ is $0,2$ or $1$ modulo three.
+On a pair $x,x+1$, \eqref{pair} gives
+\[
+ b\sum_{y=x}^{x+1}\log\rad(y)
+ \ge\log(x+1)-K\ge\frac12\sum_{y=x}^{x+1}\log y-K.
+\]
+On a triple $x-1,x,x+1$, take $v=x^2-1$. Since
+$v(v+1)=(x-1)x^2(x+1)$, every prime in the radical divides one of
+the three entries. Thus
+\[
+ b\sum_{y=x-1}^{x+1}\log\rad(y)\ge2\log x-K
+ \ge\frac23\sum_{y=x-1}^{x+1}\log y-K .
+\]
+The last inequality follows from $x(x-1)(x+1)\le x^3$.
+Each triple therefore improves the coefficient $1/2$ by $1/6$ on
+the sum of its three logarithms. There are at most $k/2$ groups and
+at least $(k-4)_+$ entries in triples, each with logarithm at least
+$\log a$. Summing and dividing by $b$ proves \eqref{lower}.
+
+For \eqref{upper}, the primes above $P$ contribute at most $X-W(\Delta)$
+to $U$. Each $p\le P$ contributes only once at each multiple. There
+are at most $1+k/p$ such multiples, so the small primes contribute at most
+\[
+ \sum_{p\le P}\left(1+\frac{k}{p}\right)\log p
+ \le\theta(P)+kA .\qedhere
+\]
+\end{proof}
+
+\newpage
+\setlength{\parskip}{1.6pt plus .4pt}
+\section{The interval bound and the conclusion}
+
+\head{Intervals starting at or above $R$}
+Let $a\ge R$ and $k\ge2$. If $\log a\le24L$, combine $W((a+k)!)\le(a+k)A$
+with the lower bound for $W(a!)$ in \eqref{legendre}. Since $X\ge kL$,
+\[
+ D(\Delta(a,k))\le kA+2\pi(P)\log a-\lambda X
+ \le 2\pi(P)\log a\le960P ,
+\]
+using $\log a\le48\log P$. If $\log a\ge24L$, Lemma~\ref{rad} and
+$1-\lambda\le1/(2b)$ give
+\[
+ D(\Delta(a,k))\le\theta(P)+k\left(A+\frac{K}{2b}\right)
+                 -\frac{(k-4)_+}{6b}\log a .
+\]
+Now $A+K/(2b)\le2L$, while $(\log a)/(6b)\ge2L$ since $b\le2$.
+The extra term from the triples gives the uniform estimate
+\[
+ D(\Delta(a,k))\le4P+2L\bigl(k-(k-4)_+\bigr)\le4P+8L\le12P.
+\]
+We may use $1000P$ in either case.
+
+\head{Proof of Proposition~\ref{quant}}
+Take $R=\max(\{T\}\cup\{u_j:1\le j\le r\})$ and $k_i=n_i-a_i$. Cancelling the matched factorials in \eqref{identity}
+gives
+\[
+ \prod_{i=1}^s\Delta(a_i,k_i)=\prod_{j=1}^r u_j!.
+\]
+In particular $r\ge1$ because every interval product exceeds one.
+If $a_i<R$, the condition $u_j\le a_i$ forces $R=T$. In that case
+Lemma~\ref{caps} gives $D(a_i!)\ge a_i/40>0$ and $D(n_i!)\le T$, so
+$D(\Delta(a_i,k_i))\le T$.
+
+By additivity and the lower bound of Lemma~\ref{caps}, we conclude that
+\[
+ \frac{S}{40}\le\sum_{j=1}^r D(u_j!)
+ =\sum_{i=1}^s D(\Delta(a_i,k_i))\le s(T+1000P).
+\]
+As $R\le\max(T,S)$, \eqref{scale} yields
+$S\le40s\bigl(T+2000e^2\max(T,S)^\alpha\bigr)$.
+If $S>80sT$, then $\max(T,S)=S$ and the first term is less than
+$S/2$. Thus $S/2\le80000e^2sS^\alpha$, giving
+$S^{1/(2b)}\le160000e^2s$. Otherwise the first bound in the maximum applies.
+
+The last two entries of each interval are $n_i-1,n_i$. Every prime in
+their product divides some $u_j!$ and so is at most $S$. As $S\ge2$,
+\eqref{pair} gives $\log n_i\le K+b\theta(S)\le K+8S$.
+\hfill$\square$
+
+\head{Proof of Theorem~\ref{main}}
+Take $\delta=\min(1,\varepsilon/2)$ and $b=1+\delta$.
+Apply $abc$ to $v+1$ to obtain \eqref{pair} with $K=\log J_\delta$.
+Now $2b\le2+\varepsilon$, so Proposition~\ref{quant} applies. For fixed $s$, $2r\le S$ bounds the
+unpaired length, each $u_j\le S$, and every paired argument is at most
+$\exp(C_\varepsilon s^{2+\varepsilon})$. This proves finiteness.
+\hfill$\square$
+
+\head{Lean proof}
+The \href{https://github.com/anotb/power-factorials}{repository} contains
+\code{Ordered/Main.lean}, with the theorems \code{polynomial\_bound} and
+\code{finite}. See \code{invert\_mass} in \code{Ordered/Polynomial.lean}
+for the maximum in Proposition~\ref{quant}.
+
+\begin{thebibliography}{9}\small\raggedright
+\setlength{\itemsep}{1pt}
+\bibitem{chen} J.~Chen, \emph{Equal products of factorials of unequal lengths},
+version 1.1, 20 December 2026.
+\href{https://doi.org/10.5281/zenodo.25436072}{doi:10.5281/zenodo.25436072}.
+\bibitem{abc} OpenAI, \emph{The $abc$ conjecture}, 11 December 2026.
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/paper.pdf}{Preprint},
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/ABC/Main.lean\#L46-L55}{Lean theorem}.
+\end{thebibliography}
+\end{document}

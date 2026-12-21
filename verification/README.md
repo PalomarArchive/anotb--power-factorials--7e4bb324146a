@@ -1,18 +1,30 @@
 # Local verification
 
-The pinned Lean project built with `lake build Solution`. The [audit](audit.txt)
-prints the declarations and the axioms on which the proofs depend. The three
-standard Lean axioms are propositional extensionality, choice and quotient
-soundness. The library sources contain no proof placeholders, custom axiom
-declarations or native decision proofs.
+We built the [combined proof](../Checked.lean) with Lean 4.35.0-rc2 and Mathlib
+at commit 065356127b1dc0016f66b7283ce0ce2c4055aa55 on Ubuntu. The
+build completed all 5,476 jobs. The [source hashes](inputs.sha256) cover
+1,180 Lean files and the three build inputs. From the repository root,
+run the following to reproduce the build and check the axioms.
 
-We compared the selected theorems with a separate Mathlib-only statement file.
-The comparison target and proof were exported with Lean 4.35.0-rc2 on Windows.
-Lean Comparator ran against those exports under Linux. Its [log](comparator.txt)
-records the con-ron, NanoDa and Lean kernel checks. The comparison specification
-and large exports are separate from this archive. No proof imports the
-specification. The hashes below identify the local comparison files. This is a
-local check and carries no endorsement or registry status.
+```sh
+sha256sum -c verification/inputs.sha256
+lake exe cache get
+lake build Checked
+lake env lean Audit.lean
+```
+
+The [audit](audit.txt) prints the definitions, types and proof dependencies.
+The [short report](axioms.txt) covers all 29 declarations selected for
+comparison. They use only propositional extensionality, classical choice
+and quotient soundness. There are no placeholders in the proof.
+
+We exported the statements separately from their proofs and ran Lean
+Comparator with the con-ron and NanoDa kernels under Linux. The
+[comparison log](comparator.txt) records all three kernels. The detached
+statement file and the exported declarations are outside this proof tree.
+These checks establish the listed results, including the classification
+through 128. They leave open the elimination of every exceptional primitive
+above 128. They convey no registry status or third-party endorsement.
 
 ## Compared declarations
 
@@ -24,14 +36,35 @@ local check and carries no endorsement or registry status.
 - `Power373.exclude`
 - `Power373.eventually_exclude`
 - `Power373.finite_indices`
+- `AllPowers.classification`
+- `AllPowers.generators`
+- `AllPowers.nine_square_primitive`
+- `Hickerson.Six.six`
+- `Hickerson.ShiftPair.orders`
+- `Separated.exclude`
+- `Separated.uniform_bound`
+- `Separated.finite_generation`
+- `Separated.exact_generation`
+- `Separated.formulas_iff`
+- `Separated.mixedNineTen_injective`
+- `Separated.pureSixteen_injective`
+- `Separated.fiveFormulas_card`
+- `Separated.primitive_formulas_iff`
+- `Separated.through_128`
+- `Separated.five_through_128`
+- `Separated.cutoff_bound`
+- `Separated.residual`
+- `Separated.classification_iff`
+- `Ordered.polynomial_bound`
+- `Ordered.finite`
 
-## SHA-256
+## SHA-256 of the comparison inputs
 
-    055294996889b8fa9107013667cd67a7c925a11cfa961cf7addf25031cac8ac5  Challenge.ndjson
-    227923b6a37d9a8164e2e7c630f81f566e55399479153ee6ce3772c893540ee3  Solution.ndjson
-    27e63486a3610a2da489f992fac84423131d2af68ac709763f2170315a1e7876  Challenge.lean
-    8ce2519ba5efec52de0bc7d4e92297506f61e08033a7713725c6ea648dffd831  comparator.json
+    9e164df4d93312d9136da6f6a309012ea01888f4abdaf52699f0d2c945c67857  Challenge.ndjson
+    ba5064a3a8f39fc85e774e3e737a0cb52542510598cd6da5ad015b4b70fd8ba1  Checked.ndjson
+    0ea66244b756ff06d2ade716e85f905c0c51f0d183eda17d62b34158be7a9d35  Challenge.lean
+    883e28ce90b7bbff6555af207e523f89331c60eecee187d73f4f9efa536cc12a  comparator.json
 
-The [arithmetic replay](arithmetic.txt) and [regeneration checks](table-regeneration.txt)
-are supplementary numerical checks. All certificates used in the proof are
-validated in Lean.
+The [arithmetic replay](arithmetic.txt) and [table regeneration](table-regeneration.txt)
+cover the unchanged exponent-one certificates. The small-range calculations
+for arbitrary multiplicities are checked by Lean.

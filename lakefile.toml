@@ -1,6 +1,6 @@
 name = "hickerson"
-version = "1.1.0"
-defaultTargets = ["Solution"]
+version = "1.2.0"
+defaultTargets = ["Checked"]
 
 [[require]]
 name = "mathlib"
@@ -21,3 +21,27 @@ name = "Solution"
 [[lean_lib]]
 name = "Power373"
 globs = ["Power373.+"]
+
+[[lean_lib]]
+name = "AllPowers"
+globs = ["AllPowers.+"]
+
+[[lean_lib]]
+name = "ShiftPair"
+globs = ["ShiftPair.+"]
+
+[[lean_lib]]
+name = "ShiftSix"
+globs = ["ShiftSix.+"]
+
+[[lean_lib]]
+name = "Separated"
+globs = ["Separated.+"]
+
+[[lean_lib]]
+name = "Ordered"
+globs = ["Ordered.+"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+
+[[lean_lib]]
+name = "Checked"

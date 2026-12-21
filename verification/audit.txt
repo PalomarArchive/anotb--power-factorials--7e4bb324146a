@@ -26,3 +26,299 @@ Power373.finite_indices : Power373.indices.Finite
 'Power373.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Power373.eventually_exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Power373.finite_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+def AllPowers.Families : ℕ → ℕ → List ℕ → Prop :=
+fun n e l =>
+  (n = 9 ∧
+      ∃ j,
+        2 * j ≤ e ∧
+          l.Perm
+            (List.replicate e 7 ++ List.replicate (e - 2 * j) 2 ++ List.replicate (2 * e - j) 3 ++
+              List.replicate j 4)) ∨
+    (n = 10 ∧
+        ∃ j ≤ e,
+          l.Perm (List.replicate e 7 ++ List.replicate (e - j) 3 ++ List.replicate (e - j) 5 ++ List.replicate j 6)) ∨
+      n = 16 ∧ l.Perm (List.replicate e 14 ++ List.replicate e 2 ++ List.replicate e 5)
+def AllPowers.Generated : ℕ → ℕ → List ℕ → ℕ × ℕ → Prop :=
+fun n e l c => (n = 16 → c.2 = 0) ∧ e = AllPowers.generatorWeight n c.1 c.2 ∧ l.Perm (AllPowers.generatedList n c.1 c.2)
+AllPowers.families {n e : ℕ} {l : List ℕ} (hn : n = 9 ∨ n = 10 ∨ n = 16) (_he : 0 < e)
+  (hl : ∀ u ∈ l, 2 ≤ u ∧ u + 2 ≤ n) : n.factorial ^ e = (List.map Nat.factorial l).prod ↔ AllPowers.Families n e l
+'AllPowers.families' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllPowers.ofFamilies {n e : ℕ} {l : List ℕ} (h : AllPowers.Families n e l) :
+  n.factorial ^ e = (List.map Nat.factorial l).prod
+'AllPowers.ofFamilies' depends on axioms: [propext, Quot.sound]
+AllPowers.excludeByCharges {n e : ℕ} {l : List ℕ} (s t : List ℕ) (he : 0 < e)
+  (big : AllPowers.charge t n.factorial < AllPowers.charge s n.factorial)
+  (small : ∀ u ∈ l, AllPowers.charge s u.factorial ≤ AllPowers.charge t u.factorial) :
+  n.factorial ^ e ≠ (List.map Nat.factorial l).prod
+'AllPowers.excludeByCharges' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllPowers.first {n e : ℕ} {l : List ℕ} (hn : 2 ≤ n) (hmax : n ≤ 128) (he : 0 < e) (hl : ∀ u ∈ l, 2 ≤ u ∧ u + 2 ≤ n) :
+  n.factorial ^ e = (List.map Nat.factorial l).prod ↔ AllPowers.Families n e l
+'AllPowers.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllPowers.generators {n e : ℕ} {l : List ℕ} (hn : n = 9 ∨ n = 10 ∨ n = 16) (he : 0 < e) :
+  (∀ u ∈ l, 2 ≤ u ∧ u + 2 ≤ n) ∧ n.factorial ^ e = (List.map Nat.factorial l).prod ↔ ∃! c, AllPowers.Generated n e l c
+'AllPowers.generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllPowers.generatedList_add (n a b a' b' : ℕ) :
+  (AllPowers.generatedList n (a + a') (b + b')).Perm (AllPowers.generatedList n a b ++ AllPowers.generatedList n a' b')
+'AllPowers.generatedList_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllPowers.generatedList_solution {n a b : ℕ} (hn : n = 9 ∨ n = 10 ∨ n = 16) (hb : n = 16 → b = 0) :
+  (∀ u ∈ AllPowers.generatedList n a b, 2 ≤ u ∧ u + 2 ≤ n) ∧
+    n.factorial ^ AllPowers.generatorWeight n a b = (List.map Nat.factorial (AllPowers.generatedList n a b)).prod
+'AllPowers.generatedList_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllPowers.generatedList_injective {n a b a' b' : ℕ} (hn : n = 9 ∨ n = 10 ∨ n = 16) (hb : n = 16 → b = 0)
+  (hb' : n = 16 → b' = 0) (hp : (AllPowers.generatedList n a b).Perm (AllPowers.generatedList n a' b')) :
+  a = a' ∧ b = b'
+'AllPowers.generatedList_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllPowers.nine_square_primitive {u v : List ℕ} (hu : ∀ i ∈ u, 2 ≤ i ∧ i + 2 ≤ 9) (hv : ∀ i ∈ v, 2 ≤ i ∧ i + 2 ≤ 9)
+  (eu : Nat.factorial 9 = (List.map Nat.factorial u).prod) (ev : Nat.factorial 9 = (List.map Nat.factorial v).prod) :
+  ¬(u ++ v).Perm (AllPowers.secondGenerator 9)
+'AllPowers.nine_square_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllPowers.classification {n e : ℕ} {l : List ℕ} (hn : 2 ≤ n) (he : 0 < e)
+  (h : n ≤ 128 ∨ e = 1 ∨ 10 ^ 100 ≤ Real.log (Real.log ↑n)) (hl : ∀ u ∈ l, 2 ≤ u ∧ u + 2 ≤ n) :
+  n.factorial ^ e = (List.map Nat.factorial l).prod ↔ AllPowers.Families n e l
+'AllPowers.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllPowers.residual {n e : ℕ} {l : List ℕ} (hn : 2 ≤ n) (he : 0 < e) (hl : ∀ u ∈ l, 2 ≤ u ∧ u + 2 ≤ n)
+  (eq : n.factorial ^ e = (List.map Nat.factorial l).prod) (hf : ¬AllPowers.Families n e l) :
+  128 < n ∧ 1 < e ∧ Real.log (Real.log ↑n) < 10 ^ 100
+'AllPowers.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllPowers.counterexamples_finite :
+  {n |
+      2 ≤ n ∧
+        ∃ e,
+          0 < e ∧
+            ∃ l,
+              (∀ u ∈ l, 2 ≤ u ∧ u + 2 ≤ n) ∧
+                n.factorial ^ e = (List.map Nat.factorial l).prod ∧ ¬AllPowers.Families n e l}.Finite
+'AllPowers.counterexamples_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hickerson.ShiftBounds.six_shift (p : Nat.Primes) {z : PadicAlgCl ↑p} {m : ℝ}
+  (ht : OAI.NumberTheory.Beal.JExact (z ^ 2 - 1) m (m - 1))
+  (hc : 1 ≤ m - Hickerson.ShiftBounds.e p - 3 / 2 * Hickerson.ShiftBounds.η p) :
+  ∃ a b,
+    OAI.NumberTheory.Beal.Cyclic.Shape.hex.Local p (7 / 2) z a ∧
+      OAI.NumberTheory.Beal.Cyclic.Shape.hex.Local p (7 / 2) (-z) b ∧
+        2 *
+            (Hickerson.ShiftBounds.η p / 2 +
+              294 / 625 * (m - Hickerson.ShiftBounds.e p - 3 / 2 * Hickerson.ShiftBounds.η p - 1)) ≤
+          a + b
+'Hickerson.ShiftBounds.six_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hickerson.ShiftBounds.borderline (p : Nat.Primes) (hp : ↑p = 3) {z : PadicAlgCl ↑p}
+  (ht : OAI.NumberTheory.Beal.JExact (z ^ 2 - 1) (5 / 2) (3 / 2)) :
+  ∃ a b,
+    OAI.NumberTheory.Beal.Cyclic.Shape.hex.Local p (7 / 2) z a ∧
+      OAI.NumberTheory.Beal.Cyclic.Shape.hex.Local p (7 / 2) (-z) b ∧ 7 / 2 ≤ (a + b) / 2 + 3
+'Hickerson.ShiftBounds.borderline' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hickerson.ShiftBounds.light_three (p : Nat.Primes) (hp : ↑p = 3) (s : Bool) {z : PadicAlgCl ↑p}
+  (h : OAI.NumberTheory.Beal.JExact (z - OAI.NumberTheory.Beal.Cyclic.Shape.ε s) (5 / 2) (5 / 2 - 1)) :
+  OAI.NumberTheory.Beal.Cyclic.Shape.hex.Local p (7 / 2) z (if s = true then 1 else 0)
+'Hickerson.ShiftBounds.light_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hickerson.ShiftBounds.denominator (p : Nat.Primes) {z a b : PadicAlgCl ↑p} {l : ℝ} (hl : 0 ≤ l)
+  (ha : OAI.NumberTheory.Beal.JExact a 0 0) (hb : OAI.NumberTheory.Beal.JExact b l (l - 1)) (hz : z ^ 2 = a / b) :
+  OAI.NumberTheory.Beal.Cyclic.Shape.hex.Local p (7 / 2) z
+    (-(Hickerson.ShiftBounds.η p / 2) - max 0 (1 + Hickerson.ShiftBounds.e p - l / 6))
+'Hickerson.ShiftBounds.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hickerson.ShiftPair.spectral_input : OAI.NumberTheory.Beal.Cyclic.Global OAI.NumberTheory.Beal.Cyclic.Shape.Local
+'Hickerson.ShiftPair.spectral_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hickerson.ShiftPair.coprime (U V : ℕ) (hU : 0 < U) (hV : 0 < V) (hne : U ≠ V) (cop : U.Coprime V) :
+  have C := (↑U - ↑V).natAbs;
+  47 / 100 * Real.log ↑(U * V) ≤
+    Hickerson.ShiftPair.height U C + Hickerson.ShiftPair.height V C + 2 * Hickerson.ShiftPair.spectralConstant +
+            4 * Real.log 2 +
+          3 * Real.log 3 +
+        2 * Real.log ↑C +
+      Hickerson.ShiftPair.pairLoss (U * V)
+'Hickerson.ShiftPair.coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hickerson.ShiftPair.integers {a b n : ℕ} {H : ℝ} (ha : 0 < a) (hb : 0 < b) (hne : a ≠ b) (han : a ≤ n) (hbn : b ≤ n)
+  (hH : 27 ≤ H) (hn : Real.log ↑n ≤ H) :
+  have g := a.gcd b;
+  47 / 100 * Real.log (↑(a * b) / ↑g ^ 2) ≤
+    2 / 3 * H + 12 + 2 * Real.log (|↑a - ↑b| / ↑g) + 1304 / 1000 * Real.log ↑(Hickerson.ShiftPair.radical (a * b))
+'Hickerson.ShiftPair.integers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hickerson.ShiftPair.offsets (n i j : ℕ) (hH : 1000000 ≤ Real.log ↑n) (hi : ↑i ≤ Real.log ↑n ^ 4)
+  (hj : ↑j ≤ Real.log ↑n ^ 4) (hne : i ≠ j) :
+  have a := n - i;
+  have b := n - j;
+  have g := a.gcd b;
+  47 / 100 * Real.log (↑(a * b) / ↑g ^ 2) ≤
+    2 / 3 * Real.log ↑n + 12 + 2 * Real.log (|↑i - ↑j| / ↑g) +
+      1304 / 1000 * Real.log ↑(Hickerson.ShiftPair.radical (a * b))
+'Hickerson.ShiftPair.offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hickerson.ShiftPair.orders {n p q i j : ℕ} (hH : 1000000 ≤ Real.log ↑n) (hp : Nat.Prime p) (hq : Nat.Prime q)
+  (hpq : p ≠ q) (hp' : ↑p ≤ 2 * Real.log ↑n) (hq' : ↑q ≤ 2 * Real.log ↑n) (hi : ↑i ≤ Real.log ↑n ^ 4)
+  (hj : ↑j ≤ Real.log ↑n ^ 4) :
+  ↑(padicValNat p (n - i)) * Real.log ↑p + ↑(padicValNat q (n - j)) * Real.log ↑q < 1791 / 1000 * Real.log ↑n
+'Hickerson.ShiftPair.orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hickerson.ShiftPair.alpha_pair {n p q : ℕ} (hH : 1000000 ≤ Real.log ↑n) (hp : Nat.Prime p) (hq : Nat.Prime q)
+  (hpq : p ≠ q) (hp' : ↑p ≤ 2 * Real.log ↑n) (hq' : ↑q ≤ 2 * Real.log ↑n) :
+  Hickerson.ShiftPair.alpha n p + Hickerson.ShiftPair.alpha n q < 1791 / 1000
+'Hickerson.ShiftPair.alpha_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hickerson.ShiftPair.at_most_one {n Q : ℕ} (hH : 1000000 ≤ Real.log ↑n) (h₂ : Hickerson.ShiftPair.BinaryPeak n Q) :
+  {p |
+      Nat.Prime p ∧
+        p ≠ 2 ∧ ↑p ≤ 2 * Real.log ↑n ∧ Hickerson.ShiftPair.beta n Q < Hickerson.ShiftPair.alpha n p}.Subsingleton
+'Hickerson.ShiftPair.at_most_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hickerson.ShiftPair.beta_bounds {n Q : ℕ} (hH : 1000000 ≤ Real.log ↑n) (hQ : ↑Q - 1 < 3 / 2 * Real.log ↑n) :
+  77 / 100 < Hickerson.ShiftPair.beta n Q ∧ ↑Q / Real.log ↑n * Hickerson.ShiftPair.beta n Q < 1188 / 1000
+'Hickerson.ShiftPair.beta_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hickerson.Six.six {z n : ℕ} (hz : 30 < z) (hn : z + 30 ≤ n) (h : 10 ≤ Real.log ↑n) :
+  47 / 100 * Real.log ↑((z - 30) * z * (z + 6) * (z + 10) * (z + 15) * (z + 30)) ≤
+    2 * Real.log ↑n + 8 +
+      47 / 100 * ∑ p ∈ ((z - 30) * z * (z + 6) * (z + 10) * (z + 15) * (z + 30)).primeFactors with 7 ≤ p, Real.log ↑p
+'Hickerson.Six.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Separated.exclude (n : ℕ) (hn : 4 ≤ n) (hh : 10 ^ 100 ≤ Real.log (Real.log ↑n)) (xs ys : List ℕ) (hne : xs ≠ [])
+  (hl : ∀ x ∈ xs, n ≤ x) (hr : ∀ y ∈ ys, 2 ≤ y ∧ y + 2 ≤ n) :
+  (List.map Nat.factorial xs).prod ≠ (List.map Nat.factorial ys).prod
+'Separated.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+Separated.uniform_bound :
+  ∃ C,
+    ∀ (xs ys : List ℕ),
+      xs ≠ [] →
+        ys ≠ [] →
+          (∀ y ∈ ys, 2 ≤ y) →
+            (∀ x ∈ xs, ∀ y ∈ ys, y + 2 ≤ x) →
+              (List.map Nat.factorial xs).prod = (List.map Nat.factorial ys).prod → ∀ t ∈ xs ++ ys, t < C
+'Separated.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Separated.decomposition (s : Separated.Sides) (hs : Separated.IsIdentity s) :
+  ∃ L, (∀ t ∈ L, Separated.Primitive t) ∧ L.sum = s
+'Separated.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Separated.primitives_finite : {s | Separated.Primitive s}.Finite
+'Separated.primitives_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Separated.finite_generation :
+  ∃ B,
+    (∀ (t : Separated.Sides), t ∈ B ↔ Separated.Primitive t) ∧
+      ∀ (s : Separated.Sides), Separated.IsIdentity s → ∃ L, (∀ t ∈ L, t ∈ B) ∧ L.sum = s
+'Separated.finite_generation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Separated.exact_generation :
+  ∃ B,
+    (∀ (t : Separated.Sides), t ∈ B ↔ Separated.Primitive t) ∧
+      ∀ (s : Separated.Sides),
+        Separated.IsIdentity s ↔ ∃ n L, L ≠ [] ∧ (∀ t ∈ L, t ∈ B ∧ Separated.Fits n t) ∧ L.sum = s
+'Separated.exact_generation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hickerson.pair (X : ℕ) (hX : 2 ≤ X) (hlog : 27 ≤ Real.log ↑(X - 1)) :
+  41 / 300 * Real.log ↑(X * (X - 1)) ≤
+    10 +
+      ∑ p ∈ Finset.range (X + 1) with 5 ≤ p ∧ Nat.Prime p,
+        ↑(Hickerson.loss (padicValNat p (X * (X - 1)))) / 1000 * Real.log ↑p
+'Hickerson.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Separated.IsIdentity (s : Separated.Sides) : Prop
+number of parameters: 1
+fields:
+  Separated.IsIdentity.left : s.1 ≠ 0
+  Separated.IsIdentity.right : s.2 ≠ 0
+  Separated.IsIdentity.low : ∀ y ∈ s.2, 2 ≤ y
+  Separated.IsIdentity.gap : ∀ x ∈ s.1, ∀ y ∈ s.2, y + 2 ≤ x
+  Separated.IsIdentity.eq : Separated.facProd s.1 = Separated.facProd s.2
+constructor:
+  Separated.IsIdentity.mk {s : Separated.Sides} (left : s.1 ≠ 0) (right : s.2 ≠ 0) (low : ∀ y ∈ s.2, 2 ≤ y)
+    (gap : ∀ x ∈ s.1, ∀ y ∈ s.2, y + 2 ≤ x) (eq : Separated.facProd s.1 = Separated.facProd s.2) :
+    Separated.IsIdentity s
+def Separated.Primitive : Separated.Sides → Prop :=
+fun s => Separated.IsIdentity s ∧ ∀ (t : Separated.Sides), Separated.IsIdentity t → t ≤ s → t = s
+def Separated.mixedNineTen : ℕ → ℕ → ℕ → ℕ → Separated.Sides :=
+fun a b j u =>
+  (Multiset.replicate a 9 + Multiset.replicate b 10,
+    Multiset.replicate (a + b) 7 + Multiset.replicate u 6 + Multiset.replicate (b - u) 5 + Multiset.replicate j 4 +
+        Multiset.replicate (2 * a + b - u - j) 3 +
+      Multiset.replicate (a - 2 * j) 2)
+def Separated.pureSixteen : ℕ → Separated.Sides :=
+fun e => (Multiset.replicate e 16, Multiset.replicate e 14 + Multiset.replicate e 5 + Multiset.replicate e 2)
+def Separated.Formulas : Separated.Sides → Prop :=
+fun s =>
+  (∃ a b j u, 0 < a + b ∧ 2 * j ≤ a ∧ u ≤ b ∧ s = Separated.mixedNineTen a b j u) ∨
+    ∃ e, 0 < e ∧ s = Separated.pureSixteen e
+def Separated.fiveFormulas : Finset Separated.Sides :=
+{Separated.mixedNineTen 1 0 0 0, Separated.mixedNineTen 2 0 1 0, Separated.mixedNineTen 0 1 0 1,
+  Separated.mixedNineTen 0 1 0 0, Separated.pureSixteen 1}
+Separated.small_range (s : Separated.Sides) (h : Separated.IsIdentity s) (hmax : ∀ x ∈ s.1, x ≤ 128) :
+  (∀ x ∈ s.1, x = 9 ∨ x = 10) ∨ ∀ x ∈ s.1, x = 16
+'Separated.small_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Separated.formulas_iff (s : Separated.Sides) :
+  Separated.IsIdentity s ∧ ((∀ x ∈ s.1, x = 9 ∨ x = 10) ∨ ∀ x ∈ s.1, x = 16) ↔ Separated.Formulas s
+'Separated.formulas_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Separated.mixedNineTen_injective {a b j u a' b' j' u' : ℕ}
+  (h : Separated.mixedNineTen a b j u = Separated.mixedNineTen a' b' j' u') : a = a' ∧ b = b' ∧ j = j' ∧ u = u'
+'Separated.mixedNineTen_injective' depends on axioms: [propext, Quot.sound]
+Separated.pureSixteen_injective {e e' : ℕ} (h : Separated.pureSixteen e = Separated.pureSixteen e') : e = e'
+'Separated.pureSixteen_injective' depends on axioms: [propext, Quot.sound]
+Separated.mixedNineTen_expansion {a b j u : ℕ} (hj : 2 * j ≤ a) (hu : u ≤ b) :
+  Separated.mixedNineTen a b j u =
+    (a - 2 * j) • Separated.mixedNineTen 1 0 0 0 + j • Separated.mixedNineTen 2 0 1 0 +
+        u • Separated.mixedNineTen 0 1 0 1 +
+      (b - u) • Separated.mixedNineTen 0 1 0 0
+'Separated.mixedNineTen_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Separated.pureSixteen_expansion (e : ℕ) : Separated.pureSixteen e = e • Separated.pureSixteen 1
+'Separated.pureSixteen_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Separated.mixedNineTen_le_iff {a b j u A B J U : ℕ} (hj : 2 * j ≤ a) (hu : u ≤ b) (hJ : 2 * J ≤ A) (hU : U ≤ B) :
+  Separated.mixedNineTen a b j u ≤ Separated.mixedNineTen A B J U ↔
+    a - 2 * j ≤ A - 2 * J ∧ j ≤ J ∧ u ≤ U ∧ b - u ≤ B - U
+'Separated.mixedNineTen_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Separated.fiveFormulas_card : Separated.fiveFormulas.card = 5
+'Separated.fiveFormulas_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Separated.primitive_formulas_iff (s : Separated.Sides) :
+  Separated.Primitive s ∧ ((∀ x ∈ s.1, x = 9 ∨ x = 10) ∨ ∀ x ∈ s.1, x = 16) ↔ s ∈ Separated.fiveFormulas
+'Separated.primitive_formulas_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Separated.through_128 (s : Separated.Sides) : (Separated.IsIdentity s ∧ ∀ x ∈ s.1, x ≤ 128) ↔ Separated.Formulas s
+'Separated.through_128' depends on axioms: [propext, Classical.choice, Quot.sound]
+Separated.five_through_128 (s : Separated.Sides) :
+  (Separated.Primitive s ∧ ∀ x ∈ s.1, x ≤ 128) ↔ s ∈ Separated.fiveFormulas
+'Separated.five_through_128' depends on axioms: [propext, Classical.choice, Quot.sound]
+Separated.cutoff_bound (s : Separated.Sides) (h : Separated.IsIdentity s) (n : ℕ) (fit : Separated.Fits n s) :
+  Real.log (Real.log ↑n) < 10 ^ 100
+'Separated.cutoff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Separated.residual :
+  ∃ E,
+    (∀ (t : Separated.Sides), t ∈ E ↔ Separated.Primitive t ∧ t ∉ Separated.fiveFormulas) ∧
+      (∀ t ∈ E, ∃ x ∈ t.1, 128 < x) ∧
+        ∀ (s : Separated.Sides), Separated.IsIdentity s → (¬Separated.Formulas s ↔ ∃ t ∈ E, t ≤ s)
+'Separated.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Separated.classification_iff :
+  (∀ (s : Separated.Sides), Separated.IsIdentity s ↔ Separated.Formulas s) ↔
+    ∀ (t : Separated.Sides), Separated.Primitive t ↔ t ∈ Separated.fiveFormulas
+'Separated.classification_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Separated.union_condition (s : Separated.Sides) (h : Separated.IsIdentity s) :
+  ∃ n m a R,
+    n ∈ s.1 ∧
+      m ∈ s.1 ∧
+        (∀ x ∈ s.1, n ≤ x ∧ x ≤ m) ∧
+          4 ≤ n ∧
+            m < 2 * a ∧
+              a ≤ n - 1 ∧
+                2 ≤ R ∧
+                  R < a ∧
+                    (∀ k ∈ Finset.Icc a m, 2 ≤ k ∧ ¬Nat.Prime k) ∧
+                      (∀ (r : ℕ), Nat.Prime r → (r ∣ ∏ k ∈ Finset.Icc a m, k ↔ r ≤ R)) ∧
+                        ∀ (q : ℕ), Nat.Prime q → q ∣ n * (n - 1) → q.factorial ∣ ∏ k ∈ Finset.Icc a m, k
+Separated.mixed_reduction (s : Separated.Sides) (h : Separated.IsIdentity s) :
+  ∃ n m a R, Separated.UnionData s n m a R ∧ ∃ p bs us, Separated.CoveredMatching s n m a R p bs us
+'Separated.factorial_power_dvd_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separated.common_factorial_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separated.matched_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separated.mixed_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separated.union_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separated.CoveredMatching.toProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separated.CoveredMatching.union_as_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ordered.FiniteAt : ℕ → Prop :=
+fun s =>
+  {p |
+      p.1.length = s ∧
+        p.1 ≠ [] ∧
+          (∀ x ∈ p.1, x.2 + 2 ≤ x.1) ∧
+            (∀ x ∈ p.1, 2 ≤ x.2) ∧
+              (∀ x ∈ p.1, ∀ u ∈ p.2, u ≤ x.2) ∧
+                (∀ u ∈ p.2, 2 ≤ u) ∧
+                  (List.map (fun x => x.1.factorial) p.1).prod =
+                    (List.map (fun x => x.2.factorial) p.1).prod * (List.map Nat.factorial p.2).prod}.Finite
+Ordered.polynomial_bound (ε : ℝ) (hε : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ (xs : List (ℕ × ℕ)) (us : List ℕ),
+        xs ≠ [] →
+          (∀ x ∈ xs, x.2 + 2 ≤ x.1) →
+            (∀ x ∈ xs, 2 ≤ x.2) →
+              (∀ x ∈ xs, ∀ u ∈ us, u ≤ x.2) →
+                (∀ u ∈ us, 2 ≤ u) →
+                  (List.map (fun x => x.1.factorial) xs).prod =
+                      (List.map (fun x => x.2.factorial) xs).prod * (List.map Nat.factorial us).prod →
+                    ↑us.sum ≤ C * ↑xs.length ^ (2 + ε) ∧ ∀ x ∈ xs, Real.log ↑x.1 ≤ C * ↑xs.length ^ (2 + ε)
+Ordered.finite (s : ℕ) : Ordered.FiniteAt s
+'Ordered.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ordered.polynomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ordered.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
